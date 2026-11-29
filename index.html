@@ -82,41 +82,10 @@
 
   <section class="sezione sezione--contatti" id="contatti">
     <h2 class="titolo rivela">Scrivimi.</h2>
-    <div class="contatti">
-      <div class="contatti__info rivela">
-        <p class="contatti__testo">Hai un'idea per un sito o una domanda sui progetti? Raccontamela e ti rispondo appena possibile.</p>
-        <div class="contatti__riga">
-          <a class="contatti__link" href="tel:+393291807823">329 180 7823</a>
-          <a class="bottone bottone--piccolo" href="tel:+393291807823">Chiama</a>
-        </div>
-        <div class="contatti__riga">
-          <span class="contatti__link">WhatsApp</span>
-          <a class="bottone bottone--piccolo bottone--chiaro" href="https://wa.me/393291807823" target="_blank" rel="noopener">Scrivimi un messaggio</a>
-        </div>
-      </div>
-
-      <form class="modulo rivela" id="modulo" name="contatti" method="POST" data-netlify="true" netlify-honeypot="campo-trappola" novalidate style="--ritardo:.12s">
-        <input type="hidden" name="form-name" value="contatti">
-        <p class="nascosto"><label>Lascia vuoto questo campo: <input name="campo-trappola" tabindex="-1" autocomplete="off"></label></p>
-
-        <div class="campo">
-          <label for="nome">Il tuo nome</label>
-          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Come ti chiami?">
-          <p class="campo__errore" id="errore-nome" role="alert"></p>
-        </div>
-        <div class="campo">
-          <label for="contatto">Email o telefono</label>
-          <input id="contatto" name="contatto" type="text" autocomplete="email" placeholder="Dove posso risponderti?">
-          <p class="campo__errore" id="errore-contatto" role="alert"></p>
-        </div>
-        <div class="campo">
-          <label for="messaggio">Il tuo messaggio</label>
-          <textarea id="messaggio" name="messaggio" rows="5" placeholder="Che sito hai in mente?"></textarea>
-          <p class="campo__errore" id="errore-messaggio" role="alert"></p>
-        </div>
-        <button class="bottone modulo__invia" type="submit">Invia messaggio</button>
-        <p class="modulo__stato" id="stato" role="status" aria-live="polite"></p>
-      </form>
+    <p class="contatti__testo rivela">Hai un'idea per un sito? Chiamami e ne parliamo.</p>
+    <div class="contatti__azione rivela" style="--ritardo:.1s">
+      <a class="contatti__numero" href="tel:+393291807823">329 180 7823</a>
+      <a class="bottone" href="tel:+393291807823">Chiama</a>
     </div>
   </section>
 </main>
@@ -145,7 +114,6 @@
       <h3>Contatti</h3>
       <ul>
         <li><a href="tel:+393291807823">Telefono</a></li>
-        <li><a href="https://wa.me/393291807823" target="_blank" rel="noopener">WhatsApp</a></li>
       </ul>
     </nav>
   </div>
@@ -184,59 +152,6 @@
     rivela.forEach(function (el) { el.classList.add('visibile'); });
     elenco.classList.add('elenco--visibile');
   }
-
-  var modulo = document.getElementById('modulo');
-  var stato = document.getElementById('stato');
-  var testi = {
-    nome: 'Scrivi il tuo nome.',
-    contatto: 'Scrivi un\'email o un numero di telefono valido.',
-    messaggio: 'Scrivi un breve messaggio.'
-  };
-  function segnala(campo, messaggio) {
-    document.getElementById('errore-' + campo).textContent = messaggio;
-    document.getElementById(campo).setAttribute('aria-invalid', messaggio ? 'true' : 'false');
-  }
-  function controlla() {
-    var ok = true;
-    var nome = modulo.nome.value.trim();
-    var contatto = modulo.contatto.value.trim();
-    var messaggio = modulo.messaggio.value.trim();
-    var email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contatto);
-    var telefono = /^[+]?[0-9\s().-]{6,}$/.test(contatto);
-    segnala('nome', nome ? '' : testi.nome); if (!nome) ok = false;
-    segnala('contatto', (email || telefono) ? '' : testi.contatto); if (!(email || telefono)) ok = false;
-    segnala('messaggio', messaggio ? '' : testi.messaggio); if (!messaggio) ok = false;
-    return ok;
-  }
-  modulo.addEventListener('submit', function (e) {
-    e.preventDefault();
-    stato.className = 'modulo__stato';
-    stato.textContent = '';
-    if (!controlla()) {
-      var primo = modulo.querySelector('[aria-invalid="true"]');
-      if (primo) { primo.focus(); }
-      return;
-    }
-    var bottone = modulo.querySelector('.modulo__invia');
-    bottone.disabled = true;
-    bottone.textContent = 'Invio in corso...';
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(modulo)).toString()
-    }).then(function (r) {
-      if (!r.ok) { throw new Error('invio'); }
-      modulo.reset();
-      stato.className = 'modulo__stato modulo__stato--ok';
-      stato.textContent = 'Messaggio inviato. Grazie, ti rispondo appena possibile.';
-    }).catch(function () {
-      stato.className = 'modulo__stato modulo__stato--errore';
-      stato.textContent = 'Invio non riuscito. Riprova tra poco oppure chiamami al numero qui accanto.';
-    }).then(function () {
-      bottone.disabled = false;
-      bottone.textContent = 'Invia messaggio';
-    });
-  });
 </script>
 </body>
 </html>
