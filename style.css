@@ -87,11 +87,34 @@ a { color: inherit; }
 
 /* Contatti */
 .sezione--contatti { padding-bottom: 4rem; }
-.contatti__testo { max-width: 30rem; color: var(--grigio); margin: 0 0 1.5rem; }
-.contatti__riga { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: .9rem 0; border-top: 1px solid var(--linea); max-width: 34rem; }
+.contatti { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+.contatti__testo { max-width: 28rem; color: var(--grigio); margin: 0 0 1.5rem; font-size: 1.15rem; }
+.contatti__riga { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: .9rem 0; border-top: 1px solid var(--linea); }
 .contatti__riga:last-child { border-bottom: 1px solid var(--linea); }
 .contatti__link { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; text-decoration: none; flex: 1 1 10rem; }
-.contatti__link:hover { text-decoration: underline; text-underline-offset: 5px; }
+a.contatti__link:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* Modulo di contatto */
+.modulo { background: var(--bianco); border: 1px solid var(--linea); border-radius: 1.5rem; padding: 1.75rem; display: grid; gap: 1.1rem; }
+.nascosto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.campo label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .4rem; }
+.campo input, .campo textarea {
+  width: 100%; font: inherit; color: inherit; background: var(--carta);
+  border: 1.5px solid var(--linea); border-radius: .9rem; padding: .8rem 1rem;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.campo textarea { resize: vertical; min-height: 8rem; }
+.campo input::placeholder, .campo textarea::placeholder { color: #9aa0a6; }
+.campo input:focus, .campo textarea:focus { outline: none; background: var(--bianco); border-color: var(--rosa); box-shadow: 0 0 0 4px rgba(255, 79, 154, .15); }
+.campo [aria-invalid="true"] { border-color: var(--rosso); }
+.campo__errore { margin: .35rem 0 0; min-height: 0; color: #d6203a; font-size: .9rem; font-weight: 500; }
+.campo__errore:empty { display: none; }
+.modulo__invia { justify-self: start; cursor: pointer; font-family: inherit; font-size: 1rem; }
+.modulo__invia:disabled { opacity: .6; cursor: wait; }
+.modulo__stato { margin: 0; font-weight: 500; }
+.modulo__stato:empty { display: none; }
+.modulo__stato--ok { color: #1c7a4a; }
+.modulo__stato--errore { color: #d6203a; }
 
 /* Piè di pagina */
 .piede { width: min(92%, var(--larghezza)); margin: 2rem auto 0; padding: 3rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); }
@@ -153,6 +176,8 @@ a { color: inherit; }
   .menu { display: none; }
   .eroe { padding-top: 7.5rem; }
   .elenco li { grid-template-columns: 4.5rem 1fr; }
+  .contatti { grid-template-columns: 1fr; gap: 2rem; }
+  .modulo { padding: 1.25rem; }
   .piede__colonne { grid-template-columns: 1fr 1fr; }
   .piede__colonne > div { grid-column: 1 / -1; }
 }
