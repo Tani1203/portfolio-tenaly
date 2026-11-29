@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tania - Portfolio | Tenaly</title>
+<meta name="description" content="Portfolio di Tania: creo siti web che funzionano bene e che si guardano volentieri.">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="inizio">
+
+<header class="barra" id="barra">
+  <a class="barra__logo" href="#inizio" aria-label="Tenaly, torna all'inizio"><img src="logo-tenaly.png" alt="Tenaly"></a>
+  <nav class="barra__menu" aria-label="Menu principale">
+    <a href="#progetti">Progetti</a>
+    <a href="#skill">Skill</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+  <a class="bottone bottone--piccolo" href="#contatti">Scrivimi</a>
+</header>
+
+<main>
+  <section class="eroe">
+    <div class="eroe__testo">
+      <h1>Ciao, sono&nbsp;Tania</h1>
+      <p class="eroe__lead">Creo siti web che funzionano bene e che si guardano volentieri. Mi piacciono la tecnologia e il design, e il mio lavoro parte sempre da un ascolto attento: prendo l'idea di chi mi contatta e la trasformo in un sito chiaro, curato e facile da usare.</p>
+      <div class="eroe__azioni">
+        <a class="bottone" href="#progetti">Guarda i miei progetti</a>
+        <a class="bottone bottone--chiaro" href="#contatti">Scrivimi</a>
+      </div>
+    </div>
+    <figure class="eroe__ritratto">
+      <img src="tania.png" alt="Ritratto di Tania con giacca di pelle su sfondo scuro con una curva rosa">
+    </figure>
+  </section>
+
+  <section class="sezione" id="progetti">
+    <h2>I miei progetti</h2>
+    <div class="progetti">
+      <article class="progetto">
+        <a class="progetto__immagine" href="https://pinalab.altervista.org/" target="_blank" rel="noopener" aria-label="Visita il sito di PinaLab">
+          <img src="pina-lab.png" alt="Anteprima del sito vetrina di PinaLab">
+        </a>
+        <div class="progetto__testo">
+          <h3>Vetrina Pasticceria</h3>
+          <p>Sito web vetrina realizzato per PinaLab, laboratorio di pasticceria.</p>
+          <a class="bottone bottone--piccolo" href="https://pinalab.altervista.org/" target="_blank" rel="noopener">Visita il sito</a>
+        </div>
+      </article>
+      <article class="progetto progetto--vuoto">
+        <div class="progetto__testo">
+          <h3>Altri progetti in arrivo</h3>
+          <p>Sto preparando nuovi lavori e dei template pronti all'uso. Torna presto a trovarmi.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sezione" id="skill">
+    <h2>Le mie skill</h2>
+    <ul class="skill">
+      <li style="--valore:85%"><span>HTML e CSS</span><b>85%</b><i></i></li>
+      <li style="--valore:80%"><span>C++</span><b>80%</b><i></i></li>
+      <li style="--valore:45%"><span>Python</span><b>45%</b><i></i></li>
+      <li style="--valore:40%"><span>JavaScript</span><b>40%</b><i></i></li>
+      <li style="--valore:75%"><span>Arduino</span><b>75%</b><i></i></li>
+    </ul>
+  </section>
+
+  <section class="sezione sezione--contatti" id="contatti">
+    <h2>Scrivimi</h2>
+    <div class="contatti">
+      <p>Hai un'idea per un sito? Raccontamela, la trasformiamo insieme.</p>
+      <div class="contatti__righe">
+        <a href="tel:+393291807823"><span>Telefono</span> 329 180 7823</a>
+        <a href="https://tenaly.it"><span>Sito web</span> tenaly.it</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <a href="#inizio" aria-label="Tenaly, torna all'inizio"><img src="logo-tenaly.png" alt="Tenaly"></a>
+  <p>© 2026 Tenaly. Tutti i diritti riservati.</p>
+  <a class="piede__su" href="#inizio">Torna su</a>
+</footer>
+
+<script>
+  var barra = document.getElementById('barra');
+  function aggiorna() { barra.classList.toggle('barra--scesa', window.scrollY > 8); }
+  window.addEventListener('scroll', aggiorna, { passive: true });
+  aggiorna();
+
+  var elenco = document.querySelector('.skill');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (voci, osservatore) {
+      voci.forEach(function (v) {
+        if (v.isIntersecting) { elenco.classList.add('skill--visibile'); osservatore.disconnect(); }
+      });
+    }, { threshold: 0.3 }).observe(elenco);
+  } else {
+    elenco.classList.add('skill--visibile');
+  }
+</script>
+</body>
+</html>
