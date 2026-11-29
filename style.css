@@ -90,11 +90,11 @@ a { color: inherit; }
 .contatti__testo { max-width: 28rem; color: var(--grigio); margin: 0 0 1.5rem; font-size: 1.15rem; }
 .contatti__azione { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; }
 .contatti__numero {
-  font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.1;
-  text-decoration: none; padding-bottom: .1em;
-  background: var(--gradiente) left bottom / 0 .1em no-repeat; transition: background-size .35s ease;
+  font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2;
+  text-decoration: none; padding-bottom: .15em;
+  background: var(--gradiente) left bottom / 0 .08em no-repeat; transition: background-size .35s ease;
 }
-.contatti__numero:hover { background-size: 100% .1em; }
+.contatti__numero:hover { background-size: 100% .08em; }
 
 /* Piè di pagina */
 .piede { width: min(92%, var(--larghezza)); margin: 2rem auto 0; padding: 3rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); }
