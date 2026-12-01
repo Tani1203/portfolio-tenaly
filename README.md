@@ -1,12 +1,12 @@
 # Portafoglio digitale di Tania
 
-Sito personale elegante e moderno, interamente in italiano, per presentare progetti e competenze.
+Sito personale elegante e moderno, interamente in italiano, in bianco e nero con qualche tocco di viola e rosa.
 
 ## Sezioni
 
 - **Inizio**: presentazione con titolo animato, sfera luminosa e nastro scorrevole
-- **Progetti**: schede che si inclinano seguendo il puntatore (PinaLab, Elettrauto Tarasco, Di Pede SAS, Switch da scrivania)
-- **Competenze**: barre che si riempiono e percentuali che contano allo scorrimento
+- **Progetti**: schede che si inclinano seguendo il puntatore (PinaLab e Switch da scrivania)
+- **Competenze**: barre che si riempiono e percentuali che contano allo scorrimento, su fondo bianco
 
 ## File
 
@@ -15,10 +15,11 @@ Sito personale elegante e moderno, interamente in italiano, per presentare proge
 - `script.js`: movimento e interazioni
 - `favicon.svg`: icona della scheda del browser
 - `pina-lab.png`: immagine del progetto PinaLab
+- `switch-scrivania.svg`: illustrazione del progetto Switch da scrivania
 
 ## Come modificarlo
 
-- **Nuovo progetto**: copia un blocco `ingresso` dentro `griglia-progetti` e cambia titolo, testo ed etichette. Per mostrare un'immagine al posto del fondo colorato usa `<img>` dentro `copertina`, come nella scheda PinaLab.
+- **Nuovo progetto**: copia un blocco `ingresso` dentro `griglia-progetti`, metti la tua immagine in `copertina` e cambia titolo, testo ed etichette.
 - **Competenze**: ogni riga ha `--valore` (la percentuale) e `data-valore` (il numero mostrato). Cambiali entrambi.
 - **Colori**: sono tutti all'inizio di `stile.css`, nel blocco `:root`.
 

@@ -1,19 +1,18 @@
 /* ==========================================================
    Portafoglio digitale di Tania
-   Notte blu con menta e azzurro
+   Bianco e nero, con qualche tocco di viola e rosa
    ========================================================== */
 
 :root {
-  --notte: #0A1020;
-  --superficie: #121A30;
-  --superficie-2: #1B2744;
-  --testo: #EEF3FA;
-  --tenue: #A9B7CC;
-  --menta: #2EE6A6;
-  --azzurro: #3B82F6;
-  --cielo: #38BDF8;
-  --linea: rgba(238, 243, 250, 0.14);
-  --sfumatura: linear-gradient(120deg, var(--menta), var(--azzurro));
+  --notte: #0A0A0D;
+  --superficie: #141418;
+  --superficie-2: #1E1E26;
+  --testo: #F6F6F8;
+  --tenue: #A6A6B4;
+  --viola: #A855F7;
+  --rosa: #EC4899;
+  --linea: rgba(246, 246, 248, 0.14);
+  --sfumatura: linear-gradient(120deg, var(--viola), var(--rosa));
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --corpo: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --margine: clamp(1.25rem, 5vw, 4.5rem);
@@ -45,7 +44,7 @@ h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 
 :focus-visible {
-  outline: 3px solid var(--menta);
+  outline: 3px solid var(--viola);
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -68,7 +67,7 @@ ul { padding: 0; list-style: none; }
   height: 560px;
   margin: -280px 0 0 -280px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.22), rgba(46, 230, 166, 0.08) 45%, transparent 68%);
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.07) 45%, transparent 68%);
   pointer-events: none;
   z-index: 0;
   will-change: transform;
@@ -84,7 +83,7 @@ ul { padding: 0; list-style: none; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem var(--margine);
-  background: rgba(10, 16, 32, 0.66);
+  background: rgba(10, 10, 13, 0.7);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--linea);
@@ -230,12 +229,12 @@ html.pronto .attesa {
 }
 
 .pulsante.primario {
-  background: linear-gradient(120deg, var(--menta), var(--cielo));
+  background: var(--testo);
   color: var(--notte);
 }
 .pulsante.primario:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 40px -8px rgba(46, 230, 166, 0.6);
+  box-shadow: 0 14px 40px -8px rgba(168, 85, 247, 0.65), 0 0 0 2px rgba(236, 72, 153, 0.55);
 }
 
 .pulsante.secondario {
@@ -244,8 +243,8 @@ html.pronto .attesa {
 }
 .pulsante.secondario:hover {
   transform: translateY(-3px);
-  border-color: var(--menta);
-  background: rgba(46, 230, 166, 0.08);
+  border-color: var(--rosa);
+  background: rgba(236, 72, 153, 0.08);
 }
 
 .scorri {
@@ -297,8 +296,8 @@ html.pronto .attesa {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #C9FFF0 0, var(--menta) 26%, var(--azzurro) 62%, #0B1B4D 100%);
-  box-shadow: 0 0 140px 24px rgba(46, 230, 166, 0.22), inset -30px -40px 90px rgba(5, 10, 40, 0.55);
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0, #D9D9E2 22%, #5A5A68 58%, #0A0A0D 100%);
+  box-shadow: 0 0 140px 24px rgba(168, 85, 247, 0.26), 0 0 70px 6px rgba(236, 72, 153, 0.14), inset -30px -40px 90px rgba(0, 0, 0, 0.6);
   animation: fluttua 9s ease-in-out infinite;
 }
 @keyframes fluttua {
@@ -351,13 +350,22 @@ html.pronto .attesa {
 .nastro-gruppo span::after {
   content: "✦";
   padding: 0 clamp(1.2rem, 3vw, 2.6rem);
-  color: var(--menta);
+  color: var(--rosa);
   font-size: 0.6em;
 }
 @keyframes scorre { to { transform: translateX(-50%); } }
 
 /* ---------- Sezioni ---------- */
 .sezione { padding: clamp(5rem, 11vw, 9rem) var(--margine); }
+
+/* Sezione chiara: bianco con testo nero */
+.sezione.chiara {
+  --testo: #0A0A0D;
+  --tenue: #585868;
+  --linea: rgba(10, 10, 13, 0.14);
+  background: #F6F6F8;
+  color: var(--testo);
+}
 
 .titolo-sezione {
   font-family: var(--display);
@@ -413,7 +421,7 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 28px
   transition: transform 0.25s ease-out, border-color 0.3s;
   will-change: transform;
 }
-.scheda:hover { border-color: rgba(46, 230, 166, 0.55); }
+.scheda:hover { border-color: rgba(168, 85, 247, 0.65); }
 
 .copertina {
   position: relative;
@@ -432,33 +440,6 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 28px
   transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 .scheda:hover .copertina img { transform: scale(1.05); }
-
-.copertina.segnaposto {
-  background:
-    radial-gradient(circle at 20% 20%, rgba(var(--a), 0.5), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(var(--b), 0.55), transparent 55%),
-    var(--superficie-2);
-}
-.copertina.segnaposto::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  background: repeating-radial-gradient(circle at 70% 50%, transparent 0 34px, rgba(255, 255, 255, 0.08) 35px 36px);
-  animation: onda 14s linear infinite;
-}
-@keyframes onda { to { transform: scale(1.18) rotate(8deg); } }
-
-.copertina-nome {
-  position: relative;
-  padding: 0 1.2rem;
-  text-align: center;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: #fff;
-}
 
 .corpo-scheda { padding: 1.5rem 1.7rem 1.9rem; }
 .corpo-scheda h3 {
@@ -493,7 +474,7 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 28px
   border-bottom: 1px solid var(--linea);
   transition: padding-left 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s;
 }
-.riga:hover { padding-left: 1.2rem; background: linear-gradient(90deg, rgba(46, 230, 166, 0.08), transparent 70%); }
+.riga:hover { padding-left: 1.2rem; background: linear-gradient(90deg, rgba(168, 85, 247, 0.1), transparent 70%); }
 
 html.js .riga { opacity: 0.2; transition: opacity 0.8s calc(var(--n) * 90ms), padding-left 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s; }
 html.js .riga.visibile { opacity: 1; }
@@ -510,7 +491,7 @@ html.js .riga.visibile { opacity: 1; }
   display: block;
   height: 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(10, 10, 13, 0.1);
   overflow: hidden;
 }
 .barra i {
@@ -536,7 +517,7 @@ html.js .riga.visibile .barra i { width: calc(var(--valore) * 1%); }
   color: var(--tenue);
   transition: color 0.3s;
 }
-.riga:hover .percento { color: var(--menta); }
+.riga:hover .percento { color: var(--rosa); }
 
 /* ---------- Piè di pagina ---------- */
 .piede {
@@ -546,13 +527,14 @@ html.js .riga.visibile .barra i { width: calc(var(--valore) * 1%); }
   justify-content: space-between;
   gap: 1rem 2rem;
   padding: 2.2rem var(--margine);
+  background: var(--notte);
   border-top: 1px solid var(--linea);
   color: var(--tenue);
   font-size: 0.95rem;
 }
 .firma { font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--testo); }
-.torna-su { color: var(--testo); text-decoration: none; border-bottom: 1px solid var(--menta); padding-bottom: 2px; }
-.torna-su:hover { color: var(--menta); }
+.torna-su { color: var(--testo); text-decoration: none; border-bottom: 1px solid var(--rosa); padding-bottom: 2px; }
+.torna-su:hover { color: var(--rosa); }
 
 /* ---------- Schermi piccoli ---------- */
 @media (max-width: 860px) {
