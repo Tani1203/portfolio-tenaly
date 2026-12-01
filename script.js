@@ -84,35 +84,10 @@
     bagliore.style.transform = 'translate3d(' + (window.innerWidth * 0.7) + 'px,' + (window.innerHeight * 0.3) + 'px,0)';
   }
 
-  /* 4. Conteggio delle percentuali */
-  var percentuali = document.querySelectorAll('.percento');
-  if (!ridotto) {
-    percentuali.forEach(function (p) { p.textContent = '0%'; });
-  }
-
-  function conta(riga) {
-    var p = riga.querySelector('.percento');
-    var fine = Number(p.getAttribute('data-valore'));
-    if (ridotto) { p.textContent = fine + '%'; return; }
-    var durata = 1700;
-    var inizio = null;
-    function passo(t) {
-      if (inizio === null) inizio = t;
-      var avanzamento = Math.min((t - inizio) / durata, 1);
-      var dolce = 1 - Math.pow(1 - avanzamento, 3);
-      p.textContent = Math.round(fine * dolce) + '%';
-      if (avanzamento < 1) window.requestAnimationFrame(passo);
-    }
-    window.setTimeout(function () { window.requestAnimationFrame(passo); }, 150 + Number(riga.style.getPropertyValue('--n')) * 120);
-  }
-
-  /* 5. Comparsa degli elementi allo scorrimento.
+  /* 4. Comparsa degli elementi allo scorrimento.
      Si osservano contenitori che non sono mai ritagliati, così la comparsa scatta sempre. */
   var daRivelare = document.querySelectorAll('[data-rivela]');
-  function mostra(el) {
-    el.classList.add('visibile');
-    if (el.classList.contains('riga')) conta(el);
-  }
+  function mostra(el) { el.classList.add('visibile'); }
   if (ridotto || !('IntersectionObserver' in window)) {
     daRivelare.forEach(mostra);
   } else {
@@ -126,7 +101,7 @@
     daRivelare.forEach(function (el) { osservatore.observe(el); });
   }
 
-  /* 6. Voce di menu attiva */
+  /* 5. Voce di menu attiva */
   var collegamenti = document.querySelectorAll('.testata nav a');
   if ('IntersectionObserver' in window) {
     var sezioni = document.querySelectorAll('main section[id]');
@@ -141,7 +116,7 @@
     sezioni.forEach(function (s) { attivo.observe(s); });
   }
 
-  /* 7. Schede che si inclinano seguendo il puntatore */
+  /* 6. Schede che si inclinano seguendo il puntatore */
   if (puntatoreFine && !ridotto) {
     document.querySelectorAll('[data-inclina]').forEach(function (scheda) {
       scheda.addEventListener('pointermove', function (e) {

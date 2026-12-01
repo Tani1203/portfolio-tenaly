@@ -6,7 +6,7 @@ Sito personale elegante e moderno, interamente in italiano, in bianco e nero con
 
 - **Inizio**: presentazione con titolo animato, sfera luminosa e nastro scorrevole
 - **Progetti**: schede che si inclinano seguendo il puntatore (PinaLab e Switch da scrivania)
-- **Competenze**: barre che si riempiono e percentuali che contano allo scorrimento, su fondo bianco
+- **Competenze**: per ogni strumento, gli argomenti imparati e costruiti, che compaiono uno dopo l'altro su fondo bianco
 
 ## File
 
@@ -20,7 +20,7 @@ Sito personale elegante e moderno, interamente in italiano, in bianco e nero con
 ## Come modificarlo
 
 - **Nuovo progetto**: copia un blocco `ingresso` dentro `griglia-progetti`, metti la tua immagine in `copertina` e cambia titolo, testo ed etichette.
-- **Competenze**: ogni riga ha `--valore` (la percentuale) e `data-valore` (il numero mostrato). Cambiali entrambi.
+- **Competenze**: copia una riga `riga` e cambia il nome dello strumento e gli argomenti. Per ogni argomento aumenta `--k` di uno; per ogni riga aumenta `--n` di uno.
 - **Colori**: sono tutti all'inizio di `stile.css`, nel blocco `:root`.
 
 ## Come metterlo online con GitHub Pages
