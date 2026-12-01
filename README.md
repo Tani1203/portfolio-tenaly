@@ -1,12 +1,12 @@
-# Portafoglio digitale di Tania - Tenaly
+# Portafoglio digitale di Tania
 
-Sito personale elegante e moderno, interamente in italiano, per presentare competenze e progetti.
+Sito personale elegante e moderno, interamente in italiano, per presentare progetti e competenze.
 
 ## Sezioni
 
 - **Inizio**: presentazione con titolo animato, sfera luminosa e nastro scorrevole
+- **Progetti**: schede che si inclinano seguendo il puntatore (PinaLab, Elettrauto Tarasco, Di Pede SAS, Switch da scrivania)
 - **Competenze**: barre che si riempiono e percentuali che contano allo scorrimento
-- **Progetti**: schede che si inclinano seguendo il puntatore (PinaLab e spazio per i prossimi lavori)
 
 ## File
 
@@ -14,11 +14,12 @@ Sito personale elegante e moderno, interamente in italiano, per presentare compe
 - `stile.css`: grafica, colori e animazioni
 - `script.js`: movimento e interazioni
 - `favicon.svg`: icona della scheda del browser
+- `pina-lab.png`: immagine del progetto PinaLab
 
 ## Come modificarlo
 
-- **Competenze**: in `index.html`, ogni riga ha `--valore` (la percentuale) e `data-valore` (il numero mostrato). Cambiali entrambi.
-- **Nuovo progetto**: copia una scheda dentro `griglia-progetti` e cambia titolo, testo ed etichette.
+- **Nuovo progetto**: copia un blocco `ingresso` dentro `griglia-progetti` e cambia titolo, testo ed etichette. Per mostrare un'immagine al posto del fondo colorato usa `<img>` dentro `copertina`, come nella scheda PinaLab.
+- **Competenze**: ogni riga ha `--valore` (la percentuale) e `data-valore` (il numero mostrato). Cambiali entrambi.
 - **Colori**: sono tutti all'inizio di `stile.css`, nel blocco `:root`.
 
 ## Come metterlo online con GitHub Pages

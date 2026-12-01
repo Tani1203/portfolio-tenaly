@@ -1,4 +1,4 @@
-/* Portafoglio digitale di Tania - Tenaly */
+/* Portafoglio digitale di Tania */
 (function () {
   'use strict';
 
@@ -106,22 +106,23 @@
     window.setTimeout(function () { window.requestAnimationFrame(passo); }, 150 + Number(riga.style.getPropertyValue('--n')) * 120);
   }
 
-  /* 5. Comparsa degli elementi allo scorrimento */
+  /* 5. Comparsa degli elementi allo scorrimento.
+     Si osservano contenitori che non sono mai ritagliati, così la comparsa scatta sempre. */
   var daRivelare = document.querySelectorAll('[data-rivela]');
+  function mostra(el) {
+    el.classList.add('visibile');
+    if (el.classList.contains('riga')) conta(el);
+  }
   if (ridotto || !('IntersectionObserver' in window)) {
-    daRivelare.forEach(function (el) {
-      el.classList.add('visibile');
-      if (el.classList.contains('riga')) conta(el);
-    });
+    daRivelare.forEach(mostra);
   } else {
     var osservatore = new IntersectionObserver(function (voci) {
       voci.forEach(function (voce) {
         if (!voce.isIntersecting) return;
-        voce.target.classList.add('visibile');
-        if (voce.target.classList.contains('riga')) conta(voce.target);
+        mostra(voce.target);
         osservatore.unobserve(voce.target);
       });
-    }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
     daRivelare.forEach(function (el) { osservatore.observe(el); });
   }
 
@@ -147,7 +148,7 @@
         var r = scheda.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
-        scheda.style.transform = 'perspective(900px) rotateY(' + (px * 8).toFixed(2) + 'deg) rotateX(' + (-py * 8).toFixed(2) + 'deg) translateY(-4px)';
+        scheda.style.transform = 'perspective(900px) rotateY(' + (px * 7).toFixed(2) + 'deg) rotateX(' + (-py * 7).toFixed(2) + 'deg) translateY(-4px)';
       });
       scheda.addEventListener('pointerleave', function () {
         scheda.style.transform = '';

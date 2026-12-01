@@ -1,22 +1,23 @@
 /* ==========================================================
-   Portafoglio digitale di Tania - Tenaly
-   Palette tratta dal marchio: rosa e rosso su notte viola
+   Portafoglio digitale di Tania
+   Notte blu con menta e azzurro
    ========================================================== */
 
 :root {
-  --notte: #12091A;
-  --viola: #1D1031;
-  --viola-2: #2A1744;
-  --testo: #F5EEF8;
-  --tenue: #B9A9C6;
-  --rosa: #FF5D9A;
-  --rosso: #E8254B;
-  --rosso-chiaro: #FF4D6D;
-  --linea: rgba(245, 238, 248, 0.14);
-  --sfumatura: linear-gradient(120deg, var(--rosa), var(--rosso));
+  --notte: #0A1020;
+  --superficie: #121A30;
+  --superficie-2: #1B2744;
+  --testo: #EEF3FA;
+  --tenue: #A9B7CC;
+  --menta: #2EE6A6;
+  --azzurro: #3B82F6;
+  --cielo: #38BDF8;
+  --linea: rgba(238, 243, 250, 0.14);
+  --sfumatura: linear-gradient(120deg, var(--menta), var(--azzurro));
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --corpo: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --margine: clamp(1.25rem, 5vw, 4.5rem);
+  --sfera: clamp(220px, 32vw, 460px);
   color-scheme: dark;
 }
 
@@ -44,7 +45,7 @@ h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 
 :focus-visible {
-  outline: 3px solid var(--rosa);
+  outline: 3px solid var(--menta);
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -67,7 +68,7 @@ ul { padding: 0; list-style: none; }
   height: 560px;
   margin: -280px 0 0 -280px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 93, 154, 0.22), rgba(232, 37, 75, 0.08) 45%, transparent 68%);
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22), rgba(46, 230, 166, 0.08) 45%, transparent 68%);
   pointer-events: none;
   z-index: 0;
   will-change: transform;
@@ -83,7 +84,7 @@ ul { padding: 0; list-style: none; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem var(--margine);
-  background: rgba(18, 9, 26, 0.62);
+  background: rgba(10, 16, 32, 0.66);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--linea);
@@ -159,15 +160,15 @@ ul { padding: 0; list-style: none; }
 .eroe h1 {
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(3.6rem, 13.5vw, 12.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 .riga-titolo {
   display: block;
   overflow: hidden;
-  padding: 0.04em 0 0.1em;
+  padding: 0.04em 0 0.12em;
 }
 
 .parola { display: inline-block; white-space: nowrap; }
@@ -176,7 +177,7 @@ ul { padding: 0; list-style: none; }
 html.js:not(.pronto) .lettera { transform: translateY(115%) rotate(10deg); }
 html.pronto .lettera {
   animation: sali 0.95s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
-  animation-delay: calc(var(--i) * 48ms + 150ms);
+  animation-delay: calc(var(--i) * 70ms + 150ms);
 }
 
 @keyframes sali {
@@ -195,19 +196,28 @@ html.pronto .attesa {
   to { opacity: 1; transform: none; }
 }
 
+.ruolo {
+  margin-top: 0.6rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
 .presentazione {
-  max-width: 36rem;
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 34rem;
+  margin-top: 1.2rem;
   color: var(--tenue);
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  line-height: 1.5;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.55;
 }
 
 .azioni {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-top: 2.2rem;
+  margin-top: 2rem;
 }
 
 .pulsante {
@@ -220,12 +230,12 @@ html.pronto .attesa {
 }
 
 .pulsante.primario {
-  background: linear-gradient(120deg, var(--rosa), var(--rosso-chiaro));
+  background: linear-gradient(120deg, var(--menta), var(--cielo));
   color: var(--notte);
 }
 .pulsante.primario:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 40px -8px rgba(255, 93, 154, 0.7);
+  box-shadow: 0 14px 40px -8px rgba(46, 230, 166, 0.6);
 }
 
 .pulsante.secondario {
@@ -234,8 +244,8 @@ html.pronto .attesa {
 }
 .pulsante.secondario:hover {
   transform: translateY(-3px);
-  border-color: var(--rosa);
-  background: rgba(255, 93, 154, 0.08);
+  border-color: var(--menta);
+  background: rgba(46, 230, 166, 0.08);
 }
 
 .scorri {
@@ -275,10 +285,10 @@ html.pronto .attesa {
   position: absolute;
   z-index: -1;
   top: 50%;
-  right: calc(var(--margine) * -0.3);
-  width: clamp(250px, 40vw, 600px);
+  right: calc(var(--margine) * 0.4);
+  width: var(--sfera);
   aspect-ratio: 1;
-  margin-top: calc(clamp(250px, 40vw, 600px) / -2);
+  margin-top: calc(var(--sfera) / -2);
   transform: translate(calc(var(--mx, 0) * -26px), calc(var(--my, 0) * -26px));
   transition: transform 0.35s ease-out;
 }
@@ -287,8 +297,8 @@ html.pronto .attesa {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #FFC2D6 0, var(--rosa) 26%, var(--rosso) 62%, #4A0A25 100%);
-  box-shadow: 0 0 140px 24px rgba(255, 93, 154, 0.28), inset -30px -40px 90px rgba(40, 0, 20, 0.55);
+  background: radial-gradient(circle at 32% 28%, #C9FFF0 0, var(--menta) 26%, var(--azzurro) 62%, #0B1B4D 100%);
+  box-shadow: 0 0 140px 24px rgba(46, 230, 166, 0.22), inset -30px -40px 90px rgba(5, 10, 40, 0.55);
   animation: fluttua 9s ease-in-out infinite;
 }
 @keyframes fluttua {
@@ -317,7 +327,7 @@ html.pronto .attesa {
   position: relative;
   overflow: hidden;
   padding: 1.15rem 0;
-  background: var(--viola);
+  background: var(--superficie);
   border-block: 1px solid var(--linea);
 }
 
@@ -334,25 +344,25 @@ html.pronto .attesa {
   align-items: center;
   white-space: nowrap;
   font-family: var(--display);
-  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-size: clamp(1.5rem, 3.6vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -0.03em;
 }
 .nastro-gruppo span::after {
   content: "✦";
   padding: 0 clamp(1.2rem, 3vw, 2.6rem);
-  color: var(--rosa);
+  color: var(--menta);
   font-size: 0.6em;
 }
 @keyframes scorre { to { transform: translateX(-50%); } }
 
 /* ---------- Sezioni ---------- */
-.sezione { padding: clamp(5rem, 12vw, 10rem) var(--margine); }
+.sezione { padding: clamp(5rem, 11vw, 9rem) var(--margine); }
 
 .titolo-sezione {
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(2.6rem, 8vw, 6.5rem);
+  font-size: clamp(2.4rem, 6.5vw, 5rem);
   line-height: 1;
   letter-spacing: -0.04em;
 }
@@ -360,24 +370,117 @@ html.pronto .attesa {
 .maschera { display: block; overflow: hidden; padding-bottom: 0.12em; }
 .maschera-dentro { display: block; }
 
-html.js .maschera-dentro {
+html.js .intestazione .maschera-dentro {
   transform: translateY(108%);
   transition: transform 1s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
-html.js .maschera-dentro.visibile { transform: none; }
+html.js .intestazione.visibile .maschera-dentro { transform: none; }
 
 .introduzione {
   max-width: 34rem;
-  margin-top: 1.2rem;
+  margin-top: 1.1rem;
   color: var(--tenue);
   font-size: 1.15rem;
 }
-html.js .introduzione { opacity: 0; transition: opacity 1s 0.2s; }
-html.js .introduzione.visibile { opacity: 1; }
+html.js .intestazione .introduzione { opacity: 0; transition: opacity 1s 0.25s; }
+html.js .intestazione.visibile .introduzione { opacity: 1; }
+
+/* ---------- Progetti ---------- */
+.griglia-progetti {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.8rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.ingresso { display: flex; }
+
+html.js .ingresso {
+  clip-path: inset(0 0 100% 0 round 28px);
+  transition: clip-path 1.1s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition-delay: calc(var(--n) * 130ms);
+}
+html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 28px); }
+
+.scheda {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--linea);
+  border-radius: 28px;
+  background: var(--superficie);
+  overflow: hidden;
+  transition: transform 0.25s ease-out, border-color 0.3s;
+  will-change: transform;
+}
+.scheda:hover { border-color: rgba(46, 230, 166, 0.55); }
+
+.copertina {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--superficie-2);
+}
+
+.copertina img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.scheda:hover .copertina img { transform: scale(1.05); }
+
+.copertina.segnaposto {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(var(--a), 0.5), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(var(--b), 0.55), transparent 55%),
+    var(--superficie-2);
+}
+.copertina.segnaposto::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: repeating-radial-gradient(circle at 70% 50%, transparent 0 34px, rgba(255, 255, 255, 0.08) 35px 36px);
+  animation: onda 14s linear infinite;
+}
+@keyframes onda { to { transform: scale(1.18) rotate(8deg); } }
+
+.copertina-nome {
+  position: relative;
+  padding: 0 1.2rem;
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.corpo-scheda { padding: 1.5rem 1.7rem 1.9rem; }
+.corpo-scheda h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+}
+.corpo-scheda p { margin-top: 0.5rem; max-width: 42ch; color: var(--tenue); }
+
+.etichette { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.etichette li {
+  padding: 0.28rem 0.85rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: var(--testo);
+}
 
 /* ---------- Competenze ---------- */
 .competenze {
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
   border-top: 1px solid var(--linea);
 }
 
@@ -386,11 +489,11 @@ html.js .introduzione.visibile { opacity: 1; }
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 5ch;
   align-items: center;
   gap: clamp(1rem, 3vw, 2.5rem);
-  padding: clamp(1.2rem, 2.5vw, 1.9rem) 0;
+  padding: clamp(1.1rem, 2.2vw, 1.7rem) 0;
   border-bottom: 1px solid var(--linea);
   transition: padding-left 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s;
 }
-.riga:hover { padding-left: 1.2rem; background: linear-gradient(90deg, rgba(255, 93, 154, 0.08), transparent 70%); }
+.riga:hover { padding-left: 1.2rem; background: linear-gradient(90deg, rgba(46, 230, 166, 0.08), transparent 70%); }
 
 html.js .riga { opacity: 0.2; transition: opacity 0.8s calc(var(--n) * 90ms), padding-left 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s; }
 html.js .riga.visibile { opacity: 1; }
@@ -398,7 +501,7 @@ html.js .riga.visibile { opacity: 1; }
 .nome {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(1.6rem, 4.4vw, 3.3rem);
+  font-size: clamp(1.5rem, 3.8vw, 2.8rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
 }
@@ -433,118 +536,7 @@ html.js .riga.visibile .barra i { width: calc(var(--valore) * 1%); }
   color: var(--tenue);
   transition: color 0.3s;
 }
-.riga:hover .percento { color: var(--rosa); }
-
-/* ---------- Progetti ---------- */
-.griglia-progetti {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: clamp(1rem, 2.5vw, 1.8rem);
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-.scheda {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--linea);
-  border-radius: 28px;
-  background: var(--viola);
-  overflow: hidden;
-  transition: transform 0.25s ease-out, border-color 0.3s;
-  will-change: transform;
-}
-.scheda:hover { border-color: rgba(255, 93, 154, 0.55); }
-
-html.js .scheda[data-rivela] {
-  clip-path: inset(0 0 100% 0 round 28px);
-  transition: clip-path 1.2s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.25s ease-out, border-color 0.3s;
-}
-html.js .scheda[data-rivela].visibile { clip-path: inset(0 0 0 0 round 28px); }
-
-.copertina {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 22% 22%, rgba(255, 93, 154, 0.55), transparent 55%),
-    radial-gradient(circle at 82% 88%, rgba(232, 37, 75, 0.6), transparent 55%),
-    var(--viola-2);
-}
-.copertina::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  background: repeating-radial-gradient(circle at 70% 50%, transparent 0 34px, rgba(255, 255, 255, 0.09) 35px 36px);
-  animation: onda 14s linear infinite;
-}
-@keyframes onda { to { transform: scale(1.18) rotate(8deg); } }
-
-.copertina-nome {
-  position: relative;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(3rem, 8vw, 6.5rem);
-  letter-spacing: -0.05em;
-  color: #fff;
-}
-
-.corpo-scheda { padding: 1.7rem 1.9rem 2.1rem; }
-.corpo-scheda h3 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.9rem;
-  letter-spacing: -0.03em;
-}
-.corpo-scheda p { margin-top: 0.6rem; max-width: 44ch; color: var(--tenue); }
-
-.etichette { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.3rem; }
-.etichette li {
-  padding: 0.3rem 0.85rem;
-  border: 1px solid var(--linea);
-  border-radius: 999px;
-  font-size: 0.88rem;
-  color: var(--testo);
-}
-
-.scheda.vuota {
-  justify-content: center;
-  align-items: flex-start;
-  gap: 0.6rem;
-  padding: clamp(1.6rem, 4vw, 2.6rem);
-  border-style: dashed;
-  background: transparent;
-}
-.scheda.vuota h3 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.7rem;
-  letter-spacing: -0.03em;
-}
-.scheda.vuota p { color: var(--tenue); max-width: 30ch; }
-
-.piu {
-  position: relative;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 0.8rem;
-  border-radius: 50%;
-  background: var(--sfumatura);
-  animation: gira 12s linear infinite;
-}
-.piu::before, .piu::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 22px;
-  height: 3px;
-  margin: -1.5px 0 0 -11px;
-  border-radius: 2px;
-  background: var(--notte);
-}
-.piu::after { transform: rotate(90deg); }
+.riga:hover .percento { color: var(--menta); }
 
 /* ---------- Piè di pagina ---------- */
 .piede {
@@ -559,13 +551,13 @@ html.js .scheda[data-rivela].visibile { clip-path: inset(0 0 0 0 round 28px); }
   font-size: 0.95rem;
 }
 .firma { font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--testo); }
-.torna-su { color: var(--testo); text-decoration: none; border-bottom: 1px solid var(--rosa); padding-bottom: 2px; }
-.torna-su:hover { color: var(--rosa); }
+.torna-su { color: var(--testo); text-decoration: none; border-bottom: 1px solid var(--menta); padding-bottom: 2px; }
+.torna-su:hover { color: var(--menta); }
 
 /* ---------- Schermi piccoli ---------- */
 @media (max-width: 860px) {
   .griglia-progetti { grid-template-columns: 1fr; }
-  .sfera-guscio { right: -22vw; opacity: 0.6; }
+  .sfera-guscio { right: -14vw; opacity: 0.55; }
 }
 
 @media (max-width: 640px) {
