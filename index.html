@@ -1,157 +1,147 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tania - Portfolio | Tenaly</title>
-<meta name="description" content="Creo siti web che funzionano bene e che si guardano volentieri. Qui raccolgo i progetti a cui ho lavorato.">
-<meta name="theme-color" content="#f7f8f6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tania - Tenaly | Siti web e progetti con l’elettronica</title>
+  <meta name="description" content="Sono Tania. Realizzo siti web e piccoli progetti con l’elettronica. Tenaly è il mio laboratorio digitale.">
+  <meta name="theme-color" content="#12091A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stile.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body id="inizio">
+<body>
+  <div class="bagliore" aria-hidden="true"></div>
 
-<div class="avanzamento" id="avanzamento" aria-hidden="true"></div>
-<a class="salta" href="#lavori">Vai ai lavori</a>
-
-<header class="testata">
-  <div class="testata__dentro">
-    <a class="marchio" href="#inizio">Tania - Tenaly</a>
-    <nav class="menu" aria-label="Menu principale">
-      <a href="#lavori">Lavori</a>
-      <a href="#skill">Skill</a>
-      <a href="#contatti">Contatti</a>
-    </nav>
-    <a class="bottone bottone--piccolo" href="#contatti">Scrivimi</a>
-  </div>
-</header>
-
-<main>
-  <section class="eroe-sezione">
-  <div class="bagliore" aria-hidden="true"><span></span><span></span></div>
-  <div class="eroe">
-    <h1>Tania</h1>
-    <p class="eroe__ruolo">Siti web su misura</p>
-    <p class="eroe__testo">Creo siti web che funzionano bene e che si guardano volentieri. Qui raccolgo i progetti a cui ho lavorato.</p>
-    <div class="azioni">
-      <a class="bottone" href="#lavori">Vedi i lavori</a>
-      <a class="bottone bottone--chiaro" href="#contatti">Scrivimi</a>
-    </div>
-  </div>
-  </section>
-
-  <div class="nastro" aria-hidden="true">
-    <div class="nastro__pista">
-      <span>Siti web</span><span>Design</span><span>HTML e CSS</span><span>C++</span><span>Python</span><span>JavaScript</span><span>Arduino</span>
-      <span>Siti web</span><span>Design</span><span>HTML e CSS</span><span>C++</span><span>Python</span><span>JavaScript</span><span>Arduino</span>
-    </div>
-  </div>
-
-  <section class="sezione" id="lavori">
-    <h2 class="titolo rivela">Lavori</h2>
-    <p class="categoria">Siti vetrina</p>
-    <div class="lavori">
-      <article class="lavoro rivela">
-        <a class="lavoro__copertina" href="https://pinalab.altervista.org/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="pina-lab.png" alt="">
-        </a>
-        <h3><a href="https://pinalab.altervista.org/" target="_blank" rel="noopener">Vetrina Pasticceria</a></h3>
-        <p>Sito web vetrina realizzato per PinaLab, laboratorio di pasticceria.</p>
-      </article>
-      <article class="lavoro lavoro--vuoto rivela" style="--ritardo:.12s">
-        <div class="lavoro__copertina lavoro__copertina--vuota"><span>In arrivo</span></div>
-        <h3>Template di portfolio</h3>
-        <p>Sto preparando dei template pronti all'uso. Presto li trovi qui.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="sezione" id="skill">
-    <h2 class="titolo rivela">Le mie skill.</h2>
-    <ol class="elenco">
-      <li class="rivela" style="--ritardo:0.00s"><span class="elenco__valore">85%</span><div><h3>HTML e CSS</h3><i style="--valore:85%"></i></div></li>
-      <li class="rivela" style="--ritardo:0.08s"><span class="elenco__valore">80%</span><div><h3>C++</h3><i style="--valore:80%"></i></div></li>
-      <li class="rivela" style="--ritardo:0.16s"><span class="elenco__valore">45%</span><div><h3>Python</h3><i style="--valore:45%"></i></div></li>
-      <li class="rivela" style="--ritardo:0.24s"><span class="elenco__valore">40%</span><div><h3>JavaScript</h3><i style="--valore:40%"></i></div></li>
-      <li class="rivela" style="--ritardo:0.32s"><span class="elenco__valore">75%</span><div><h3>Arduino</h3><i style="--valore:75%"></i></div></li>
-    </ol>
-  </section>
-
-  <section class="sezione sezione--contatti" id="contatti">
-    <h2 class="titolo rivela">Scrivimi.</h2>
-    <p class="contatti__testo rivela">Hai un'idea per un sito? Chiamami e ne parliamo.</p>
-    <div class="contatti__azione rivela" style="--ritardo:.1s">
-      <a class="contatti__numero" href="tel:+393291807823">329 180 7823</a>
-      <a class="bottone" href="tel:+393291807823">Chiama</a>
-    </div>
-  </section>
-</main>
-
-<footer class="piede">
-  <div class="piede__colonne">
-    <div>
-      <p class="piede__marchio">Tania - Tenaly</p>
-      <p class="piede__nota">Siti web che funzionano bene e che si guardano volentieri.</p>
-    </div>
-    <nav aria-label="Sezioni">
-      <h3>Sezioni</h3>
+  <header class="testata">
+    <a class="marchio" href="#inizio" aria-label="Tenaly, torna all’inizio">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="sfumatura-marchio" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FF5D9A"/>
+            <stop offset="1" stop-color="#E8254B"/>
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="20" fill="url(#sfumatura-marchio)"/>
+        <text x="20" y="27.5" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Trebuchet MS, system-ui, sans-serif">T</text>
+      </svg>
+      <span>Tenaly</span>
+    </a>
+    <nav aria-label="Navigazione principale">
       <ul>
-        <li><a href="#lavori">Lavori</a></li>
-        <li><a href="#skill">Skill</a></li>
-        <li><a href="#contatti">Contatti</a></li>
+        <li><a href="#inizio">Inizio</a></li>
+        <li><a href="#competenze">Competenze</a></li>
+        <li><a href="#progetti">Progetti</a></li>
       </ul>
     </nav>
-    <nav aria-label="Progetti">
-      <h3>Progetti</h3>
-      <ul>
-        <li><a href="https://pinalab.altervista.org/" target="_blank" rel="noopener">Vetrina Pasticceria</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Contatti">
-      <h3>Contatti</h3>
-      <ul>
-        <li><a href="tel:+393291807823">Telefono</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="piede__fondo">
-    <p>© 2026 Tenaly. Tutti i diritti riservati.</p>
-    <a href="#inizio">Torna su</a>
-  </div>
-</footer>
+    <span class="avanzamento" aria-hidden="true"></span>
+  </header>
 
-<script>
-  var testata = document.querySelector('.testata');
-  var barraAvanzamento = document.getElementById('avanzamento');
-  function aggiorna() {
-    var y = window.scrollY;
-    testata.classList.toggle('testata--scesa', y > 8);
-    var totale = document.documentElement.scrollHeight - window.innerHeight;
-    barraAvanzamento.style.transform = 'scaleX(' + (totale > 0 ? Math.min(y / totale, 1) : 0) + ')';
-  }
-  window.addEventListener('scroll', aggiorna, { passive: true });
-  aggiorna();
+  <main>
+    <section class="eroe" id="inizio" aria-labelledby="titolo-principale">
+      <div class="sfera-guscio" aria-hidden="true">
+        <div class="sfera"></div>
+        <svg class="anello" viewBox="0 0 200 200">
+          <defs><path id="cerchio" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
+          <text>
+            <textPath href="#cerchio" textLength="570" lengthAdjust="spacing">Siti web ✦ Elettronica ✦ Codice ✦ Idee su misura ✦ </textPath>
+          </text>
+        </svg>
+      </div>
 
-  var elenco = document.querySelector('.elenco');
-  var rivela = document.querySelectorAll('.rivela');
-  if ('IntersectionObserver' in window) {
-    var osservatore = new IntersectionObserver(function (voci) {
-      voci.forEach(function (v) {
-        if (v.isIntersecting) {
-          v.target.classList.add('visibile');
-          if (v.target.tagName === 'LI') { elenco.classList.add('elenco--visibile'); }
-          osservatore.unobserve(v.target);
-        }
-      });
-    }, { threshold: 0.2 });
-    rivela.forEach(function (el) { osservatore.observe(el); });
-  } else {
-    rivela.forEach(function (el) { el.classList.add('visibile'); });
-    elenco.classList.add('elenco--visibile');
-  }
-</script>
+      <h1 id="titolo-principale">
+        <span class="riga-titolo" data-lettere>Ciao,</span>
+        <span class="riga-titolo" data-lettere data-inizio="6">sono Tania.</span>
+      </h1>
+      <p class="presentazione attesa" style="--ritardo:1.15s">Realizzo siti web e piccoli progetti con l’elettronica. Tenaly è il mio laboratorio digitale, dove il codice incontra i circuiti.</p>
+      <div class="azioni attesa" style="--ritardo:1.35s">
+        <a class="pulsante primario" href="#progetti">Guarda i progetti</a>
+        <a class="pulsante secondario" href="#competenze">Scopri le competenze</a>
+      </div>
+      <a class="scorri attesa" style="--ritardo:1.7s" href="#competenze" aria-label="Scorri verso le competenze">
+        <span class="scorri-linea"></span>
+        <span>Scorri</span>
+      </a>
+    </section>
+
+    <div class="nastro" aria-hidden="true">
+      <div class="nastro-traccia">
+        <div class="nastro-gruppo"><span>Siti web</span><span>Elettronica</span><span>Arduino</span><span>Codice pulito</span><span>Idee su misura</span></div>
+        <div class="nastro-gruppo"><span>Siti web</span><span>Elettronica</span><span>Arduino</span><span>Codice pulito</span><span>Idee su misura</span></div>
+      </div>
+    </div>
+
+    <section class="sezione" id="competenze" aria-labelledby="titolo-competenze">
+      <h2 class="titolo-sezione" id="titolo-competenze"><span class="maschera"><span class="maschera-dentro" data-rivela>Cosa so fare</span></span></h2>
+      <p class="introduzione" data-rivela>Gli strumenti che uso ogni giorno, dal sito web fino al circuito.</p>
+
+      <ul class="competenze">
+        <li class="riga" data-rivela style="--valore:75; --n:0">
+          <span class="nome">HTML e CSS</span>
+          <span class="barra" role="meter" aria-label="HTML e CSS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-valuetext="75 per cento"><i></i></span>
+          <span class="percento" data-valore="75">75%</span>
+        </li>
+        <li class="riga" data-rivela style="--valore:75; --n:1">
+          <span class="nome">Arduino</span>
+          <span class="barra" role="meter" aria-label="Arduino" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-valuetext="75 per cento"><i></i></span>
+          <span class="percento" data-valore="75">75%</span>
+        </li>
+        <li class="riga" data-rivela style="--valore:65; --n:2">
+          <span class="nome">C++</span>
+          <span class="barra" role="meter" aria-label="C++" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-valuetext="65 per cento"><i></i></span>
+          <span class="percento" data-valore="65">65%</span>
+        </li>
+        <li class="riga" data-rivela style="--valore:40; --n:3">
+          <span class="nome">JavaScript</span>
+          <span class="barra" role="meter" aria-label="JavaScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40 per cento"><i></i></span>
+          <span class="percento" data-valore="40">40%</span>
+        </li>
+        <li class="riga" data-rivela style="--valore:30; --n:4">
+          <span class="nome">Python</span>
+          <span class="barra" role="meter" aria-label="Python" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-valuetext="30 per cento"><i></i></span>
+          <span class="percento" data-valore="30">30%</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sezione" id="progetti" aria-labelledby="titolo-progetti">
+      <h2 class="titolo-sezione" id="titolo-progetti"><span class="maschera"><span class="maschera-dentro" data-rivela>Cosa ho creato</span></span></h2>
+      <p class="introduzione" data-rivela>I progetti che ho realizzato, e quelli che stanno per arrivare.</p>
+
+      <div class="griglia-progetti">
+        <article class="scheda" data-rivela data-inclina>
+          <div class="copertina" aria-hidden="true">
+            <span class="copertina-nome">PinaLab</span>
+          </div>
+          <div class="corpo-scheda">
+            <h3>PinaLab</h3>
+            <p>Sito web per il laboratorio di pasticceria sartoriale di Pina Barbarito, a Matera. Un’immagine elegante pensata per raccontare dolci fatti su misura.</p>
+            <ul class="etichette" aria-label="Caratteristiche del progetto">
+              <li>Sito web</li>
+              <li>Pasticceria sartoriale</li>
+              <li>Matera</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="scheda vuota" data-rivela>
+          <span class="piu" aria-hidden="true"></span>
+          <h3>Altri progetti in arrivo</h3>
+          <p>Qui troveranno posto i prossimi lavori e una raccolta di template pronti all’uso.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <p class="firma">Tania - Tenaly</p>
+    <p class="diritti">© 2026 Tenaly. Tutti i diritti riservati.</p>
+    <a class="torna-su" href="#inizio">Torna su</a>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
