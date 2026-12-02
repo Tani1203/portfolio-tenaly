@@ -321,40 +321,6 @@ html.pronto .attesa {
 }
 @keyframes gira { to { transform: rotate(360deg); } }
 
-/* ---------- Nastro scorrevole ---------- */
-.nastro {
-  position: relative;
-  overflow: hidden;
-  padding: 1.15rem 0;
-  background: var(--superficie);
-  border-block: 1px solid var(--linea);
-}
-
-.nastro-traccia {
-  display: flex;
-  width: max-content;
-  animation: scorre 32s linear infinite;
-}
-.nastro:hover .nastro-traccia { animation-play-state: paused; }
-
-.nastro-gruppo { display: flex; flex-shrink: 0; }
-.nastro-gruppo span {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 3.6vw, 2.6rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.nastro-gruppo span::after {
-  content: "✦";
-  padding: 0 clamp(1.2rem, 3vw, 2.6rem);
-  color: var(--rosa);
-  font-size: 0.6em;
-}
-@keyframes scorre { to { transform: translateX(-50%); } }
-
 /* ---------- Sezioni ---------- */
 .sezione { padding: clamp(5rem, 11vw, 9rem) var(--margine); }
 
@@ -459,76 +425,123 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 28px
   color: var(--testo);
 }
 
-/* ---------- Competenze: cosa ho imparato e costruito ---------- */
+/* ---------- Competenze: carte scure su fondo bianco ---------- */
 .competenze {
-  margin-top: clamp(2.5rem, 6vw, 4rem);
-  border-top: 1px solid var(--linea);
-}
-
-.riga {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  padding: clamp(1.4rem, 2.6vw, 2rem) 0;
-  border-bottom: 1px solid var(--linea);
-  transition: padding-left 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
 }
-.riga:hover { padding-left: 1.2rem; background: linear-gradient(90deg, rgba(168, 85, 247, 0.1), transparent 70%); }
 
-/* Linea sfumata che si disegna sotto ogni riga */
-.riga::after {
+.carta-ingresso { display: flex; }
+
+html.js .carta-ingresso {
+  opacity: 0;
+  transform: translateY(46px) rotate(1.5deg) scale(0.94);
+  transition:
+    opacity 0.8s calc(var(--n) * 110ms),
+    transform 1s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--n) * 110ms);
+}
+html.js .competenze.visibile .carta-ingresso { opacity: 1; transform: none; }
+
+.carta {
+  --testo: #F6F6F8;
+  --tenue: #A6A6B4;
+  --linea: rgba(246, 246, 248, 0.16);
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.5rem 1.6rem 1.8rem;
+  border: 1px solid rgba(246, 246, 248, 0.08);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(168, 85, 247, 0.3), transparent 55%),
+    var(--notte);
+  color: var(--testo);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.4s, border-color 0.4s;
+}
+
+/* Luce che segue il puntatore dentro la carta */
+.carta::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--sfumatura);
-  transform: scaleX(0);
-  transform-origin: left;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--px, 50%) var(--py, 0%), rgba(236, 72, 153, 0.24), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
 }
-html.js .riga::after { transition: transform 1.4s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--n) * 120ms + 200ms); }
-html.js .riga.visibile::after { transform: scaleX(1); }
+.carta:hover::before { opacity: 1; }
+.carta:hover {
+  transform: translateY(-8px);
+  border-color: rgba(168, 85, 247, 0.6);
+  box-shadow: 0 28px 60px -24px rgba(168, 85, 247, 0.55);
+}
 
-html.js .riga {
-  opacity: 0.2;
-  transition: opacity 0.8s calc(var(--n) * 90ms), padding-left 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s;
+.carta > * { position: relative; }
+
+.carta-testa { display: flex; align-items: center; justify-content: space-between; }
+
+.distintivo {
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+  height: 54px;
+  padding: 0 0.7rem;
+  border-radius: 16px;
+  background: var(--sfumatura);
+  color: #fff;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transition: transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
-html.js .riga.visibile { opacity: 1; }
+.carta:hover .distintivo { transform: rotate(-8deg) scale(1.1); }
+
+.numero {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(246, 246, 248, 0.1);
+}
 
 .nome {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(1.5rem, 3.8vw, 2.8rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
-.argomenti { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.argomenti { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .argomenti li {
-  padding: 0.4rem 0.95rem;
+  padding: 0.35rem 0.85rem;
   border: 1px solid var(--linea);
   border-radius: 999px;
-  background: rgba(10, 10, 13, 0.03);
+  background: rgba(246, 246, 248, 0.04);
   color: var(--testo);
-  font-size: 0.98rem;
+  font-size: 0.93rem;
   transition: border-color 0.25s, background 0.25s;
 }
-.argomenti li:hover { border-color: var(--viola); background: rgba(168, 85, 247, 0.1); }
+.argomenti li:hover { border-color: var(--rosa); background: rgba(236, 72, 153, 0.16); }
 
 /* Gli argomenti compaiono uno dopo l'altro */
 html.js .argomenti li {
   opacity: 0;
   transform: scale(0.85) translateY(10px);
   transition:
-    opacity 0.5s calc(var(--n) * 90ms + var(--k) * 70ms + 250ms),
-    transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--n) * 90ms + var(--k) * 70ms + 250ms),
+    opacity 0.5s calc(var(--n, 0) * 0ms + var(--k) * 70ms + 450ms),
+    transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--k) * 70ms + 450ms),
     border-color 0.25s,
     background 0.25s;
 }
-html.js .riga.visibile .argomenti li { opacity: 1; transform: none; }
+html.js .competenze.visibile .argomenti li { opacity: 1; transform: none; }
 
 /* ---------- Piè di pagina ---------- */
 .piede {
@@ -548,13 +561,17 @@ html.js .riga.visibile .argomenti li { opacity: 1; transform: none; }
 .torna-su:hover { color: var(--rosa); }
 
 /* ---------- Schermi piccoli ---------- */
+@media (max-width: 980px) {
+  .competenze { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 860px) {
   .griglia-progetti { grid-template-columns: 1fr; }
   .sfera-guscio { right: -14vw; opacity: 0.55; }
 }
 
 @media (max-width: 640px) {
-  .riga { grid-template-columns: 1fr; row-gap: 0.9rem; }
+  .competenze { grid-template-columns: 1fr; }
   .marchio span { font-size: 1.1rem; }
   .scorri { display: none; }
 }

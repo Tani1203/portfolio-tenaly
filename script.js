@@ -116,7 +116,7 @@
     sezioni.forEach(function (s) { attivo.observe(s); });
   }
 
-  /* 6. Schede che si inclinano seguendo il puntatore */
+  /* 6. Schede dei progetti che si inclinano seguendo il puntatore */
   if (puntatoreFine && !ridotto) {
     document.querySelectorAll('[data-inclina]').forEach(function (scheda) {
       scheda.addEventListener('pointermove', function (e) {
@@ -127,6 +127,15 @@
       });
       scheda.addEventListener('pointerleave', function () {
         scheda.style.transform = '';
+      });
+    });
+
+    /* 7. Carte delle competenze: una luce rosa segue il puntatore */
+    document.querySelectorAll('.carta').forEach(function (carta) {
+      carta.addEventListener('pointermove', function (e) {
+        var r = carta.getBoundingClientRect();
+        carta.style.setProperty('--px', (e.clientX - r.left).toFixed(0) + 'px');
+        carta.style.setProperty('--py', (e.clientY - r.top).toFixed(0) + 'px');
       });
     });
   }
