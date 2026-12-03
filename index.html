@@ -3,203 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tania | Sviluppatrice web e appassionata di elettronica</title>
+  <title>Tania Giacoia | Sviluppatrice web</title>
   <meta name="description" content="Costruisco siti web e piccoli progetti con l’elettronica. Qui raccolgo i lavori a cui ho dedicato più tempo.">
-  <meta name="theme-color" content="#0A0A0D">
+  <meta name="theme-color" content="#FBFBFB">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="stile.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <div class="bagliore" aria-hidden="true"></div>
+  <span class="avanzamento" aria-hidden="true"></span>
 
   <header class="testata">
-    <a class="marchio" href="#inizio" aria-label="Tania, torna all’inizio">
+    <a class="logo attesa" href="#inizio" aria-label="Tania, torna all’inizio" style="--ritardo:0.1s">
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <defs>
           <linearGradient id="sfumatura-marchio" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#A855F7"/>
-            <stop offset="1" stop-color="#EC4899"/>
+            <stop offset="0" stop-color="#FF5C8A"/>
+            <stop offset="1" stop-color="#E8244B"/>
           </linearGradient>
         </defs>
         <circle cx="20" cy="20" r="20" fill="url(#sfumatura-marchio)"/>
-        <text x="20" y="27.5" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Trebuchet MS, system-ui, sans-serif">T</text>
+        <text x="20" y="26" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Inter, Arial, sans-serif" letter-spacing="-1">GT</text>
       </svg>
       <span>Tania</span>
     </a>
-    <nav aria-label="Navigazione principale">
-      <ul>
-        <li><a href="#inizio">Inizio</a></li>
-        <li><a href="#progetti">Progetti</a></li>
-        <li><a href="#competenze">Competenze</a></li>
-      </ul>
+    <nav class="menu attesa" aria-label="Navigazione principale" style="--ritardo:0.2s">
+      <span class="indicatore" aria-hidden="true"></span>
+      <a href="#progetti">Lavori</a>
+      <a href="#competenze">Competenze</a>
+      <a href="#contatti">Contatti</a>
     </nav>
-    <span class="avanzamento" aria-hidden="true"></span>
   </header>
 
   <main>
     <section class="eroe" id="inizio" aria-labelledby="titolo-principale">
-      <div class="sfera-guscio" aria-hidden="true">
-        <div class="sfera"></div>
-        <svg class="anello" viewBox="0 0 200 200">
-          <defs><path id="cerchio" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
-          <text>
-            <textPath href="#cerchio" textLength="570" lengthAdjust="spacing">Siti web ✦ Elettronica ✦ Codice ✦ Idee su misura ✦ </textPath>
-          </text>
-        </svg>
-      </div>
+      <span class="forma forma-uno" aria-hidden="true"></span>
+      <span class="forma forma-due" aria-hidden="true"></span>
 
-      <h1 id="titolo-principale"><span class="riga-titolo" data-lettere>Tania</span></h1>
-      <p class="ruolo attesa" style="--ritardo:0.9s">Sviluppatrice web e appassionata di elettronica</p>
-      <p class="presentazione attesa" style="--ritardo:1.05s">Costruisco siti web e piccoli progetti con l’elettronica. Qui raccolgo i lavori a cui ho dedicato più tempo.</p>
-      <div class="azioni attesa" style="--ritardo:1.25s">
-        <a class="pulsante primario" href="#progetti">Vedi i progetti</a>
-        <a class="pulsante secondario" href="#competenze">Le mie competenze</a>
-      </div>
-      <a class="scorri attesa" style="--ritardo:1.6s" href="#progetti" aria-label="Scorri verso i progetti">
-        <span class="scorri-linea"></span>
-        <span>Scorri</span>
-      </a>
+      <h1 id="titolo-principale"><span class="riga-titolo" data-lettere>TANIA GIACOIA</span></h1>
+      <p class="ruolo attesa" style="--ritardo:1.0s">Sviluppatrice web</p>
+      <p class="presentazione attesa" style="--ritardo:1.15s">Costruisco siti web e piccoli progetti con l’elettronica. Qui raccolgo i lavori a cui ho dedicato più tempo.</p>
+      <a class="pulsante attesa" href="#progetti" data-magnetico style="--ritardo:1.3s"><span>I miei lavori</span></a>
     </section>
 
     <section class="sezione" id="progetti" aria-labelledby="titolo-progetti">
-      <div class="intestazione" data-rivela>
-        <h2 class="titolo-sezione" id="titolo-progetti"><span class="maschera"><span class="maschera-dentro">Progetti</span></span></h2>
-        <p class="introduzione">Siti e oggetti che ho costruito, uno alla volta.</p>
-      </div>
+      <div class="contenuto">
+        <div class="intestazione" data-rivela>
+          <h2 class="titolo-sezione" id="titolo-progetti"><span class="maschera"><span class="maschera-dentro">Progetti</span></span></h2>
+        </div>
 
-      <div class="griglia-progetti" data-rivela>
-        <div class="ingresso" style="--n:0">
-          <article class="scheda" data-inclina>
-            <div class="copertina">
-              <img src="pina-lab.png" alt="Schermata del sito PinaLab" loading="lazy">
-            </div>
-            <div class="corpo-scheda">
+        <div class="griglia-progetti" data-rivela>
+          <div class="ingresso" style="--n:0">
+            <article class="scheda" data-inclina>
+              <div class="copertina">
+                <img src="pina-lab.png" alt="Schermata della home del sito PinaLab" loading="lazy">
+              </div>
               <h3>PinaLab</h3>
               <p>Sito per un laboratorio di pasticceria sartoriale di Matera.</p>
               <ul class="etichette" aria-label="Tipo di progetto"><li>Sito web</li></ul>
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
 
-        <div class="ingresso" style="--n:1">
-          <article class="scheda" data-inclina>
-            <div class="copertina">
-              <img src="switch-scrivania.svg" alt="Illustrazione dello switch da scrivania con display, pulsanti e manopola" loading="lazy">
-            </div>
-            <div class="corpo-scheda">
+          <div class="ingresso" style="--n:1">
+            <article class="scheda" data-inclina>
+              <div class="copertina">
+                <img src="switch-scrivania.svg" alt="Illustrazione dello switch da scrivania con display, pulsanti e manopola" loading="lazy">
+              </div>
               <h3>Switch da scrivania</h3>
               <p>Pulsantiera con manopola e display per cambiare ingresso alla TV senza alzarsi.</p>
               <ul class="etichette" aria-label="Tipo di progetto"><li>Elettronica</li><li>Arduino</li></ul>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="sezione chiara" id="competenze" aria-labelledby="titolo-competenze">
-      <div class="intestazione" data-rivela>
-        <h2 class="titolo-sezione" id="titolo-competenze"><span class="maschera"><span class="maschera-dentro">Competenze</span></span></h2>
-        <p class="introduzione">Cosa ho imparato e costruito con ciascuno strumento.</p>
-      </div>
+    <section class="sezione" id="competenze" aria-labelledby="titolo-competenze">
+      <div class="contenuto">
+        <div class="intestazione" data-rivela>
+          <h2 class="titolo-sezione" id="titolo-competenze"><span class="maschera"><span class="maschera-dentro">Competenze</span></span></h2>
+        </div>
 
-      <ul class="competenze" data-rivela>
-        <li class="carta-ingresso" style="--n:0">
-          <article class="carta">
-            <div class="carta-testa">
-              <span class="distintivo" aria-hidden="true">&lt;/&gt;</span>
-              <span class="numero" aria-hidden="true">01</span>
-            </div>
-            <h3 class="nome">HTML e CSS</h3>
-            <ul class="argomenti" aria-label="Cosa ho fatto con HTML e CSS">
-              <li style="--k:0">Siti completi</li>
-              <li style="--k:1">Adattamento a telefono e computer</li>
-              <li style="--k:2">Animazioni</li>
-            </ul>
-          </article>
-        </li>
-        <li class="carta-ingresso" style="--n:1">
-          <article class="carta">
-            <div class="carta-testa">
-              <span class="distintivo" aria-hidden="true">[ ]</span>
-              <span class="numero" aria-hidden="true">02</span>
-            </div>
-            <h3 class="nome">Python</h3>
-            <ul class="argomenti" aria-label="Cosa ho fatto con Python">
-              <li style="--k:0">Blocchi base</li>
-              <li style="--k:1">Liste</li>
-              <li style="--k:2">Tuple</li>
-              <li style="--k:3">Insiemi</li>
-              <li style="--k:4">Dizionari</li>
-              <li style="--k:5">Eccezioni</li>
-            </ul>
-          </article>
-        </li>
-        <li class="carta-ingresso" style="--n:2">
-          <article class="carta">
-            <div class="carta-testa">
-              <span class="distintivo" aria-hidden="true">++</span>
-              <span class="numero" aria-hidden="true">03</span>
-            </div>
-            <h3 class="nome">C++</h3>
-            <ul class="argomenti" aria-label="Cosa ho fatto con C++">
-              <li style="--k:0">Basi del linguaggio</li>
-              <li style="--k:1">Gestione dei file</li>
-            </ul>
-          </article>
-        </li>
-        <li class="carta-ingresso" style="--n:3">
-          <article class="carta">
-            <div class="carta-testa">
-              <span class="distintivo" aria-hidden="true">∞</span>
-              <span class="numero" aria-hidden="true">04</span>
-            </div>
-            <h3 class="nome">Arduino</h3>
-            <ul class="argomenti" aria-label="Cosa ho fatto con Arduino">
-              <li style="--k:0">Pulsanti e manopola</li>
-              <li style="--k:1">Display</li>
-              <li style="--k:2">ESP32</li>
-            </ul>
-          </article>
-        </li>
-        <li class="carta-ingresso" style="--n:4">
-          <article class="carta">
-            <div class="carta-testa">
-              <span class="distintivo" aria-hidden="true">{ }</span>
-              <span class="numero" aria-hidden="true">05</span>
-            </div>
-            <h3 class="nome">Java</h3>
-            <ul class="argomenti" aria-label="Cosa ho fatto con Java">
-              <li style="--k:0">Classi e oggetti</li>
-              <li style="--k:1">Costruttore</li>
-              <li style="--k:2">Getter e setter</li>
-              <li style="--k:3">Diagramma UML</li>
-            </ul>
-          </article>
-        </li>
-        <li class="carta-ingresso" style="--n:5">
-          <article class="carta">
-            <div class="carta-testa">
-              <span class="distintivo" aria-hidden="true">JS</span>
-              <span class="numero" aria-hidden="true">06</span>
-            </div>
-            <h3 class="nome">JavaScript</h3>
-            <ul class="argomenti" aria-label="Cosa ho fatto con JavaScript">
-              <li style="--k:0">Animazioni e interazioni</li>
-            </ul>
-          </article>
-        </li>
-      </ul>
+        <ul class="competenze" data-rivela>
+          <li class="carta-ingresso" style="--n:0">
+            <article class="carta">
+              <div class="carta-testa">
+                <span class="icona doppia" aria-hidden="true">
+                  <svg class="html" viewBox="0 0 32 36"><path fill="#E44D26" d="M3 0h26l-2.4 28L16 32 5.4 28z"/><path fill="#F16529" d="M16 2.6v26.9l8.6-2.9L26.7 2.6z"/><text x="16" y="20.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Inter, Arial, sans-serif">5</text></svg>
+                  <svg class="css" viewBox="0 0 32 36"><path fill="#1572B6" d="M3 0h26l-2.4 28L16 32 5.4 28z"/><path fill="#33A9DC" d="M16 2.6v26.9l8.6-2.9L26.7 2.6z"/><text x="16" y="20.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Inter, Arial, sans-serif">3</text></svg>
+                </span>
+                <h3 class="nome">HTML-CSS</h3>
+              </div>
+              <p class="uso">Siti completi che si adattano a telefono e computer</p>
+            </article>
+          </li>
+          <li class="carta-ingresso" style="--n:1">
+            <article class="carta">
+              <div class="carta-testa">
+                <span class="icona" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path fill="#00599C" d="M16 1.5l12.5 7.2v14.6L16 30.5 3.5 23.3V8.7z"/><path fill="#0086D4" d="M16 1.5v29L3.5 23.3V8.7z" opacity="0.55"/><text x="16" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="Inter, Arial, sans-serif">C++</text></svg>
+                </span>
+                <h3 class="nome">C/C++</h3>
+              </div>
+              <p class="uso">Programmi con la gestione dei file</p>
+            </article>
+          </li>
+          <li class="carta-ingresso" style="--n:2">
+            <article class="carta">
+              <div class="carta-testa">
+                <span class="icona" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path fill="#3776AB" d="M15.9 2C9.6 2 10 4.7 10 4.7v2.8h6v.9H7.6S3 7.9 3 15.2c0 7.2 4 7 4 7h2.4v-3.4s-.1-4 3.9-4h5.8s3.8.1 3.8-3.7V5.8S23.4 2 15.9 2zm-3.3 2c.7 0 1.2.5 1.2 1.2s-.5 1.2-1.2 1.2-1.2-.5-1.2-1.2.5-1.2 1.2-1.2z"/><path fill="#FFD43B" d="M16.1 30c6.3 0 5.9-2.7 5.9-2.7v-2.8h-6v-.9h8.4S29 24.1 29 16.8c0-7.2-4-7-4-7h-2.4v3.4s.1 4-3.9 4h-5.8s-3.8-.1-3.8 3.7v6.3S8.6 30 16.1 30zm3.3-2c-.7 0-1.2-.5-1.2-1.2s.5-1.2 1.2-1.2 1.2.5 1.2 1.2-.5 1.2-1.2 1.2z"/></svg>
+                </span>
+                <h3 class="nome">Python</h3>
+              </div>
+              <p class="uso">Script e strutture dati: liste, tuple, insiemi, dizionari</p>
+            </article>
+          </li>
+          <li class="carta-ingresso" style="--n:3">
+            <article class="carta">
+              <div class="carta-testa">
+                <span class="icona" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path fill="none" stroke="#E76F00" stroke-width="1.9" stroke-linecap="round" d="M12 14.5c-2.2-2.6 2.2-3.9 0-6.8M17.5 14.5c-2.6-3.2 2.7-4.4 0-7.6"/><path fill="#5382A1" d="M7 17.5h15v3.2c0 3.2-2.7 5.8-6.2 5.8h-2.6c-3.5 0-6.2-2.6-6.2-5.8z"/><path fill="none" stroke="#5382A1" stroke-width="2" d="M22 19h1.6a2.6 2.6 0 010 5.2H21.4"/><path stroke="#5382A1" stroke-width="2" stroke-linecap="round" d="M5 29.2h19"/></svg>
+                </span>
+                <h3 class="nome">Java</h3>
+              </div>
+              <p class="uso">Programmazione a oggetti: classi, costruttori, UML</p>
+            </article>
+          </li>
+          <li class="carta-ingresso" style="--n:4">
+            <article class="carta">
+              <div class="carta-testa">
+                <span class="icona" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#00979D"/><path fill="none" stroke="#fff" stroke-width="2.6" d="M16 16c-1.6-2.4-3.2-3.8-5.4-3.8a3.8 3.8 0 100 7.6c2.2 0 3.8-1.4 5.4-3.8s3.2-3.8 5.4-3.8a3.8 3.8 0 110 7.6c-2.2 0-3.8-1.4-5.4-3.8z"/></svg>
+                </span>
+                <h3 class="nome">Arduino</h3>
+              </div>
+              <p class="uso">Progetti con pulsanti, manopola e display</p>
+            </article>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
 
-  <footer class="piede">
-    <p class="firma">Tania</p>
-    <p class="diritti">© 2026 Tania. Tutti i diritti riservati.</p>
-    <a class="torna-su" href="#inizio">Torna su</a>
+  <footer class="piede" id="contatti">
+    <div class="scrivimi" data-rivela>
+      <p class="scrivimi-titolo">SCRIVIMI:</p>
+      <a class="email" href="mailto:tania.giacoia09@gmail.com">tania.giacoia09@gmail.com</a>
+    </div>
+    <div class="piede-riga">
+      <p>© 2026 Tania Giacoia. Tutti i diritti riservati.</p>
+      <a class="torna-su" href="#inizio">Torna su</a>
+    </div>
   </footer>
 
   <script src="script.js" defer></script>

@@ -1,4 +1,4 @@
-/* Portafoglio digitale di Tania */
+/* Portafoglio digitale di Tania Giacoia */
 (function () {
   'use strict';
 
@@ -16,7 +16,7 @@
     var animato = document.createElement('span');
     animato.setAttribute('aria-hidden', 'true');
 
-    var indice = Number(riga.getAttribute('data-inizio') || 0);
+    var indice = 0;
     var parole = testo.split(' ');
     parole.forEach(function (parola, k) {
       var contenitore = document.createElement('span');
@@ -51,29 +51,72 @@
     ]).then(avvia);
   }
 
-  /* 2. Barra di avanzamento nella testata */
-  var testata = document.querySelector('.testata');
+  /* 2. Barra di avanzamento in alto */
+  var barra = document.querySelector('.avanzamento');
+  var eroe = document.querySelector('.eroe');
+  var attiva = null;
+
   function alScorrimento() {
     var massimo = radice.scrollHeight - window.innerHeight;
     var quota = massimo > 0 ? window.scrollY / massimo : 0;
-    testata.style.setProperty('--p', Math.min(1, Math.max(0, quota)).toFixed(4));
+    barra.style.setProperty('--p', Math.min(1, Math.max(0, quota)).toFixed(4));
+    if (window.scrollY < window.innerHeight * 0.4 && attiva !== null) {
+      attiva = null;
+      muovi(null);
+    }
   }
+
+  /* 3. Menu: la sagoma nera scivola sulla voce attiva o sotto il puntatore */
+  var menu = document.querySelector('.menu');
+  var indicatore = menu.querySelector('.indicatore');
+  var voci = Array.prototype.slice.call(menu.querySelectorAll('a'));
+
+  function muovi(a) {
+    if (!a) {
+      indicatore.style.opacity = '0';
+      voci.forEach(function (v) { v.classList.remove('sotto'); v.setAttribute('aria-current', 'false'); });
+      return;
+    }
+    var m = menu.getBoundingClientRect();
+    var r = a.getBoundingClientRect();
+    indicatore.style.opacity = '1';
+    indicatore.style.width = r.width + 'px';
+    indicatore.style.transform = 'translateX(' + (r.left - m.left) + 'px)';
+    voci.forEach(function (v) { v.classList.toggle('sotto', v === a); });
+  }
+
+  voci.forEach(function (a) {
+    a.addEventListener('pointerenter', function () { muovi(a); });
+    a.addEventListener('focus', function () { muovi(a); });
+  });
+  menu.addEventListener('pointerleave', function () { muovi(attiva); });
+  menu.addEventListener('focusout', function () { muovi(attiva); });
+  window.addEventListener('resize', function () { muovi(attiva); alScorrimento(); });
+
+  if ('IntersectionObserver' in window) {
+    var bersagli = document.querySelectorAll('#progetti, #competenze, #contatti');
+    var osservaSezioni = new IntersectionObserver(function (elenco) {
+      elenco.forEach(function (voce) {
+        if (!voce.isIntersecting) return;
+        var collegamento = menu.querySelector('a[href="#' + voce.target.id + '"]');
+        if (!collegamento) return;
+        attiva = collegamento;
+        voci.forEach(function (v) { v.setAttribute('aria-current', v === collegamento ? 'true' : 'false'); });
+        muovi(collegamento);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    bersagli.forEach(function (s) { osservaSezioni.observe(s); });
+  }
+
   window.addEventListener('scroll', alScorrimento, { passive: true });
-  window.addEventListener('resize', alScorrimento);
   alScorrimento();
 
-  /* 3. Bagliore e sfera che seguono il cursore */
+  /* 4. Bagliore rosa che segue il cursore */
   var bagliore = document.querySelector('.bagliore');
-  var eroe = document.querySelector('.eroe');
   if (puntatoreFine && !ridotto) {
     var x = window.innerWidth / 2, y = window.innerHeight / 2;
     var bx = x, by = y;
-    window.addEventListener('pointermove', function (e) {
-      x = e.clientX;
-      y = e.clientY;
-      eroe.style.setProperty('--mx', ((x / window.innerWidth) - 0.5) * 2);
-      eroe.style.setProperty('--my', ((y / window.innerHeight) - 0.5) * 2);
-    }, { passive: true });
+    window.addEventListener('pointermove', function (e) { x = e.clientX; y = e.clientY; }, { passive: true });
     (function giro() {
       bx += (x - bx) * 0.12;
       by += (y - by) * 0.12;
@@ -81,18 +124,18 @@
       window.requestAnimationFrame(giro);
     })();
   } else {
-    bagliore.style.transform = 'translate3d(' + (window.innerWidth * 0.7) + 'px,' + (window.innerHeight * 0.3) + 'px,0)';
+    bagliore.style.transform = 'translate3d(' + (window.innerWidth * 0.75) + 'px,' + (window.innerHeight * 0.3) + 'px,0)';
   }
 
-  /* 4. Comparsa degli elementi allo scorrimento.
+  /* 5. Comparsa degli elementi allo scorrimento.
      Si osservano contenitori che non sono mai ritagliati, così la comparsa scatta sempre. */
   var daRivelare = document.querySelectorAll('[data-rivela]');
   function mostra(el) { el.classList.add('visibile'); }
   if (ridotto || !('IntersectionObserver' in window)) {
     daRivelare.forEach(mostra);
   } else {
-    var osservatore = new IntersectionObserver(function (voci) {
-      voci.forEach(function (voce) {
+    var osservatore = new IntersectionObserver(function (elenco) {
+      elenco.forEach(function (voce) {
         if (!voce.isIntersecting) return;
         mostra(voce.target);
         osservatore.unobserve(voce.target);
@@ -101,23 +144,8 @@
     daRivelare.forEach(function (el) { osservatore.observe(el); });
   }
 
-  /* 5. Voce di menu attiva */
-  var collegamenti = document.querySelectorAll('.testata nav a');
-  if ('IntersectionObserver' in window) {
-    var sezioni = document.querySelectorAll('main section[id]');
-    var attivo = new IntersectionObserver(function (voci) {
-      voci.forEach(function (voce) {
-        if (!voce.isIntersecting) return;
-        collegamenti.forEach(function (a) {
-          a.setAttribute('aria-current', a.getAttribute('href') === '#' + voce.target.id ? 'true' : 'false');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sezioni.forEach(function (s) { attivo.observe(s); });
-  }
-
-  /* 6. Schede dei progetti che si inclinano seguendo il puntatore */
   if (puntatoreFine && !ridotto) {
+    /* 6. Schede dei progetti che si inclinano seguendo il puntatore */
     document.querySelectorAll('[data-inclina]').forEach(function (scheda) {
       scheda.addEventListener('pointermove', function (e) {
         var r = scheda.getBoundingClientRect();
@@ -125,18 +153,18 @@
         var py = (e.clientY - r.top) / r.height - 0.5;
         scheda.style.transform = 'perspective(900px) rotateY(' + (px * 7).toFixed(2) + 'deg) rotateX(' + (-py * 7).toFixed(2) + 'deg) translateY(-4px)';
       });
-      scheda.addEventListener('pointerleave', function () {
-        scheda.style.transform = '';
-      });
+      scheda.addEventListener('pointerleave', function () { scheda.style.transform = ''; });
     });
 
-    /* 7. Carte delle competenze: una luce rosa segue il puntatore */
-    document.querySelectorAll('.carta').forEach(function (carta) {
-      carta.addEventListener('pointermove', function (e) {
-        var r = carta.getBoundingClientRect();
-        carta.style.setProperty('--px', (e.clientX - r.left).toFixed(0) + 'px');
-        carta.style.setProperty('--py', (e.clientY - r.top).toFixed(0) + 'px');
+    /* 7. Pulsante magnetico: segue leggermente il puntatore */
+    document.querySelectorAll('[data-magnetico]').forEach(function (bottone) {
+      bottone.addEventListener('pointermove', function (e) {
+        var r = bottone.getBoundingClientRect();
+        var dx = (e.clientX - r.left - r.width / 2) * 0.25;
+        var dy = (e.clientY - r.top - r.height / 2) * 0.35;
+        bottone.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
       });
+      bottone.addEventListener('pointerleave', function () { bottone.style.transform = ''; });
     });
   }
 })();

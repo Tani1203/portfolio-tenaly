@@ -1,12 +1,21 @@
-# Portafoglio digitale di Tania
+# Portafoglio digitale di Tania Giacoia
 
-Sito personale elegante e moderno, interamente in italiano, in bianco e nero con qualche tocco di viola e rosa.
+Sito personale interamente in italiano, ricreato dalla bozza Figma: sfondo chiaro, nero, carte bianche e schede granata, con animazioni.
 
 ## Sezioni
 
-- **Inizio**: presentazione con titolo animato e sfera luminosa
-- **Progetti**: schede che si inclinano seguendo il puntatore (PinaLab e Switch da scrivania)
-- **Competenze**: carte scure su fondo bianco, una per strumento, con gli argomenti imparati che compaiono uno dopo l'altro e una luce rosa che segue il puntatore
+- **Inizio**: titolo che sale lettera per lettera, pulsante magnetico e forme morbide che fluttuano
+- **Lavori** (progetti): schede granata che si inclinano seguendo il puntatore (PinaLab e Switch da scrivania)
+- **Competenze**: carte con l'icona di ogni linguaggio e "per cosa lo uso" (HTML-CSS, C/C++, Python, Java, Arduino)
+- **Contatti**: piede nero con "SCRIVIMI" e l'email
+
+## Animazioni
+
+- Menu con una sagoma nera che scivola sulla voce attiva o sotto il puntatore
+- Barra di avanzamento rosa in alto e bagliore che segue il cursore
+- Comparsa delle sezioni allo scorrimento (titoli, schede, carte che si girano)
+- Carte delle competenze che si sollevano, con l'icona che ruota
+- Il rispetto delle preferenze di movimento ridotto del dispositivo
 
 ## File
 
@@ -14,13 +23,13 @@ Sito personale elegante e moderno, interamente in italiano, in bianco e nero con
 - `stile.css`: grafica, colori e animazioni
 - `script.js`: movimento e interazioni
 - `favicon.svg`: icona della scheda del browser
-- `pina-lab.png`: immagine del progetto PinaLab
+- `pina-lab.png`: schermata della home di PinaLab
 - `switch-scrivania.svg`: illustrazione del progetto Switch da scrivania
 
 ## Come modificarlo
 
-- **Nuovo progetto**: copia un blocco `ingresso` dentro `griglia-progetti`, metti la tua immagine in `copertina` e cambia titolo, testo ed etichette.
-- **Nuova competenza**: copia un blocco `carta-ingresso` dentro `competenze`, cambia simbolo, numero, nome e argomenti. Per ogni carta aumenta `--n` di uno; per ogni argomento aumenta `--k` di uno.
+- **Nuovo progetto**: copia un blocco `ingresso` dentro `griglia-progetti`, cambia immagine, titolo e testo; per ogni blocco aumenta `--n` di uno.
+- **Nuova competenza**: copia un blocco `carta-ingresso` dentro `competenze`, cambia icona, nome e testo; aumenta `--n` di uno.
 - **Colori**: sono tutti all'inizio di `stile.css`, nel blocco `:root`.
 
 ## Come metterlo online con GitHub Pages
@@ -28,7 +37,3 @@ Sito personale elegante e moderno, interamente in italiano, in bianco e nero con
 1. Apri il repository su GitHub e vai in **Settings** (Impostazioni), poi in **Pages**.
 2. In **Source** scegli il ramo `main` e la cartella `/ (root)`.
 3. Salva: dopo circa un minuto il sito è raggiungibile all'indirizzo che GitHub mostra in alto.
-
-## Accessibilità
-
-Il sito rispetta le preferenze di movimento ridotto del dispositivo, si usa anche da tastiera e si adatta a telefono, tablet e computer.

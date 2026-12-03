@@ -1,9 +1,9 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' role='img' aria-label='Illustrazione dello switch da scrivania: display, quattro pulsanti, tasto muto e manopola'>
 <defs>
-<linearGradient id='fondo' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#16161D'/><stop offset='1' stop-color='#0A0A0D'/></linearGradient>
-<linearGradient id='sfumatura' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#A855F7'/><stop offset='1' stop-color='#EC4899'/></linearGradient>
+<linearGradient id='fondo' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2A0A12'/><stop offset='1' stop-color='#0C0407'/></linearGradient>
+<linearGradient id='sfumatura' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8A'/><stop offset='1' stop-color='#E8244B'/></linearGradient>
 <linearGradient id='corpo' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2D2D38'/><stop offset='1' stop-color='#15151B'/></linearGradient>
-<linearGradient id='scrivania' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1D1D26'/><stop offset='1' stop-color='#0C0C10'/></linearGradient>
+<linearGradient id='scrivania' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2A1017'/><stop offset='1' stop-color='#0E0508'/></linearGradient>
 <radialGradient id='metallo' cx='35%' cy='30%' r='80%'><stop offset='0' stop-color='#FFFFFF'/><stop offset='0.45' stop-color='#BDBDCA'/><stop offset='1' stop-color='#3A3A46'/></radialGradient>
 <radialGradient id='tasto' cx='40%' cy='30%' r='85%'><stop offset='0' stop-color='#3A3A46'/><stop offset='1' stop-color='#14141A'/></radialGradient>
 <filter id='sfuma' x='-60%' y='-60%' width='220%' height='220%'><feGaussianBlur stdDeviation='70'/></filter>
@@ -13,8 +13,8 @@
 </defs>
 
 <rect width='1600' height='1000' fill='url(#fondo)'/>
-<circle cx='1380' cy='120' r='280' fill='#A855F7' opacity='0.28' filter='url(#sfuma)'/>
-<circle cx='200' cy='920' r='260' fill='#EC4899' opacity='0.2' filter='url(#sfuma)'/>
+<circle cx='1380' cy='120' r='280' fill='#E8244B' opacity='0.3' filter='url(#sfuma)'/>
+<circle cx='200' cy='920' r='260' fill='#FF5C8A' opacity='0.22' filter='url(#sfuma)'/>
 
 <rect x='0' y='770' width='1600' height='230' fill='url(#scrivania)'/>
 <rect x='0' y='770' width='1600' height='2' fill='#FFFFFF' opacity='0.08'/>
@@ -33,11 +33,11 @@
 <text x='356' y='430' fill='#FFFFFF' font-family='ui-monospace, Menlo, Consolas, monospace' font-size='62' font-weight='700'>HDMI 2</text>
 <rect x='356' y='458' width='300' height='10' rx='5' fill='#FFFFFF' opacity='0.14'/>
 <rect x='356' y='458' width='190' height='10' rx='5' fill='url(#sfumatura)'/>
-<circle cx='706' cy='384' r='7' fill='#EC4899'/>
+<circle cx='706' cy='384' r='7' fill='#FF5C8A'/>
 
 <circle cx='380' cy='585' r='6' fill='#3A3A46'/>
-<circle cx='520' cy='585' r='11' fill='#EC4899' opacity='0.85' filter='url(#alone)'/>
-<circle cx='520' cy='585' r='6' fill='#EC4899'/>
+<circle cx='520' cy='585' r='11' fill='#FF5C8A' opacity='0.85' filter='url(#alone)'/>
+<circle cx='520' cy='585' r='6' fill='#FF5C8A'/>
 <circle cx='660' cy='585' r='6' fill='#3A3A46'/>
 <circle cx='800' cy='585' r='6' fill='#3A3A46'/>
 
@@ -57,7 +57,7 @@
 <circle cx='920' cy='668' r='52' fill='url(#tasto)' stroke='#3C3C48' stroke-width='2'/>
 <rect x='896' y='656' width='14' height='24' rx='2' fill='#F6F6F8'/>
 <path d='M910 656 L936 636 L936 700 L910 680 Z' fill='#F6F6F8'/>
-<path d='M892 634 L952 702' stroke='#EC4899' stroke-width='6' stroke-linecap='round'/>
+<path d='M892 634 L952 702' stroke='#FF5C8A' stroke-width='6' stroke-linecap='round'/>
 
 <circle cx='1130' cy='526' r='150' fill='#000000' opacity='0.45' filter='url(#alone)'/>
 <circle cx='1130' cy='520' r='148' fill='none' stroke='#FFFFFF' stroke-opacity='0.12' stroke-width='8' stroke-linecap='round' pathLength='100' stroke-dasharray='75 100' transform='rotate(135 1130 520)'/>
@@ -66,5 +66,5 @@
 <circle cx='1130' cy='520' r='116' fill='none' stroke='#3A3A46' stroke-width='10' stroke-dasharray='2 7'/>
 <circle cx='1130' cy='520' r='96' fill='url(#metallo)'/>
 <circle cx='1130' cy='520' r='96' fill='none' stroke='#FFFFFF' stroke-opacity='0.35' stroke-width='1.5'/>
-<g transform='rotate(88 1130 520)'><rect x='1123' y='434' width='14' height='40' rx='7' fill='#EC4899'/></g>
+<g transform='rotate(88 1130 520)'><rect x='1123' y='434' width='14' height='40' rx='7' fill='#FF5C8A'/></g>
 </svg>
