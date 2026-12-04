@@ -1,0 +1,30 @@
+# Impostazioni di Netlify
+# La funzione "icona" serve l'icona di Tania come vero file immagine
+# (i telefoni non leggono l'icona in formato vettoriale).
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/.netlify/functions/icona"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/favicon.png"
+  to = "/.netlify/functions/icona"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/apple-touch-icon.png"
+  to = "/.netlify/functions/icona?tipo=touch"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/apple-touch-icon-precomposed.png"
+  to = "/.netlify/functions/icona?tipo=touch"
+  status = 200
+  force = true
