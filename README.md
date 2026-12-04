@@ -5,7 +5,7 @@ Sito personale interamente in italiano, ricreato dalla bozza Figma: sfondo chiar
 ## Sezioni
 
 - **Inizio**: titolo che sale lettera per lettera, pulsante magnetico e forme morbide che fluttuano
-- **Lavori** (progetti): schede granata che si inclinano seguendo il puntatore (PinaLab e Switch da scrivania)
+- **Lavori** (progetti): schede granata che si inclinano seguendo il puntatore; la scheda PinaLab porta al sito https://pinalab.altervista.org/
 - **Competenze**: carte con l'icona di ogni linguaggio e "per cosa lo uso" (HTML-CSS, C/C++, Python, Java, Arduino)
 - **Contatti**: piede nero con "SCRIVIMI" e l'email
 
@@ -22,13 +22,14 @@ Sito personale interamente in italiano, ricreato dalla bozza Figma: sfondo chiar
 - `index.html`: struttura e contenuti
 - `stile.css`: grafica, colori e animazioni
 - `script.js`: movimento e interazioni
-- `favicon.svg`: icona della scheda del browser
+- `logo.svg`: logo con la scritta "Tania" (nella testata)
+- `icona.svg` e `favicon.svg`: icona GT (anche nella scheda del browser)
 - `pina-lab.png`: schermata della home di PinaLab
 - `switch-scrivania.svg`: illustrazione del progetto Switch da scrivania
 
 ## Come modificarlo
 
-- **Nuovo progetto**: copia un blocco `ingresso` dentro `griglia-progetti`, cambia immagine, titolo e testo; per ogni blocco aumenta `--n` di uno.
+- **Nuovo progetto**: copia un blocco `ingresso` dentro `griglia-progetti`, cambia immagine, titolo e testo; per ogni blocco aumenta `--n` di uno. Per renderlo cliccabile copia il titolo con `scheda-link` e la riga `visita` dalla scheda PinaLab.
 - **Nuova competenza**: copia un blocco `carta-ingresso` dentro `competenze`, cambia icona, nome e testo; aumenta `--n` di uno.
 - **Colori**: sono tutti all'inizio di `stile.css`, nel blocco `:root`.
 
