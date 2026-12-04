@@ -3,6 +3,8 @@
    Colori dalla bozza Figma: bianco, nero e rosa
    ========================================================== */
 
+@import url('colori.css');
+
 :root {
   --sfondo: #FBFBFB;
   --carta: #FFFBFB;
@@ -263,7 +265,7 @@ html.pronto .lettera {
   right: -5%;
   width: clamp(240px, 32vw, 440px);
   aspect-ratio: 1;
-  background: rgba(255, 143, 176, 0.3);
+  background: rgba(207, 58, 111, 0.28);
   animation: deriva 17s ease-in-out infinite reverse;
 }
 @keyframes deriva {
@@ -310,7 +312,7 @@ html.js .ingresso {
 }
 html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px); }
 
-/* Schede rosa con testo scuro */
+/* Schede rosa scuro: i colori si cambiano in colori.css */
 .scheda {
   position: relative;
   isolation: isolate;
@@ -320,9 +322,9 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px
   gap: 0.6rem;
   padding: 1.7rem 1.7rem 2rem;
   border-radius: 30px;
-  background: linear-gradient(160deg, #FFD0DF 0%, #FFA9C4 100%);
+  background: linear-gradient(160deg, var(--scheda-1, #CF3A6F) 0%, var(--scheda-2, #8A1745) 100%);
   box-shadow: var(--ombra);
-  color: var(--scuro-rosa);
+  color: var(--scheda-testo, #FFF5F8);
   transition: transform 0.25s ease-out, box-shadow 0.4s;
   will-change: transform;
 }
@@ -333,17 +335,17 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px
   inset: 0;
   z-index: -1;
   border-radius: 30px;
-  background: radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.55), transparent 55%);
+  background: radial-gradient(circle at 12% 0%, var(--scheda-riflesso, rgba(255, 255, 255, 0.28)), transparent 55%);
   pointer-events: none;
 }
-.scheda:hover { box-shadow: 0 28px 50px -20px rgba(232, 36, 75, 0.55); }
+.scheda:hover { box-shadow: 0 28px 50px -20px var(--scheda-ombra, rgba(138, 23, 69, 0.65)); }
 
 .copertina {
   position: relative;
   aspect-ratio: 1321 / 706;
   overflow: hidden;
   border-radius: 10px;
-  background: #FFE3EC;
+  background: var(--scheda-copertina, #7A1440);
   margin-bottom: 0.9rem;
 }
 .copertina img {
@@ -396,12 +398,12 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px
 .etichette { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
 .etichette li {
   padding: 0.28rem 0.9rem;
-  border: 1px solid rgba(42, 6, 18, 0.35);
+  border: 1px solid var(--scheda-bordo, rgba(255, 245, 248, 0.45));
   border-radius: 999px;
   font-size: 0.9rem;
   transition: background 0.25s, border-color 0.25s;
 }
-.etichette li:hover { background: rgba(42, 6, 18, 0.08); border-color: var(--scuro-rosa); }
+.etichette li:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--scheda-testo, #FFF5F8); }
 
 /* Scheda cliccabile: tutto il riquadro porta al sito */
 .scheda-link { color: inherit; text-decoration: none; }
@@ -413,7 +415,7 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px
   cursor: pointer;
 }
 .scheda-link:focus-visible { outline: none; }
-.scheda-link:focus-visible::after { outline: 3px solid var(--scuro-rosa); outline-offset: -8px; }
+.scheda-link:focus-visible::after { outline: 3px solid var(--scheda-testo, #FFF5F8); outline-offset: -8px; }
 
 .visita {
   display: inline-flex;

@@ -1,0 +1,10 @@
+/* Colori delle schede dei progetti: per cambiarli basta modificare questi valori */
+:root {
+  --scheda-1: #CF3A6F;
+  --scheda-2: #8A1745;
+  --scheda-testo: #FFF5F8;
+  --scheda-bordo: rgba(255, 245, 248, 0.45);
+  --scheda-riflesso: rgba(255, 255, 255, 0.28);
+  --scheda-ombra: rgba(138, 23, 69, 0.65);
+  --scheda-copertina: #7A1440;
+}
