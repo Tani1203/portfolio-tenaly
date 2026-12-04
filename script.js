@@ -51,30 +51,17 @@
     ]).then(avvia);
   }
 
-  /* 2. Barra di avanzamento in alto */
-  var barra = document.querySelector('.avanzamento');
-  var eroe = document.querySelector('.eroe');
-  var attiva = null;
-
-  function alScorrimento() {
-    var massimo = radice.scrollHeight - window.innerHeight;
-    var quota = massimo > 0 ? window.scrollY / massimo : 0;
-    barra.style.setProperty('--p', Math.min(1, Math.max(0, quota)).toFixed(4));
-    if (window.scrollY < window.innerHeight * 0.4 && attiva !== null) {
-      attiva = null;
-      muovi(null);
-    }
-  }
-
-  /* 3. Menu: la sagoma nera scivola sulla voce attiva o sotto il puntatore */
+  /* 2. Menu: la sagoma nera scivola sulla voce attiva o sotto il puntatore */
   var menu = document.querySelector('.menu');
   var indicatore = menu.querySelector('.indicatore');
   var voci = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var attiva = null;
+  var sopra = false;
 
   function muovi(a) {
     if (!a) {
       indicatore.style.opacity = '0';
-      voci.forEach(function (v) { v.classList.remove('sotto'); v.setAttribute('aria-current', 'false'); });
+      voci.forEach(function (v) { v.classList.remove('sotto'); });
       return;
     }
     var m = menu.getBoundingClientRect();
@@ -89,26 +76,48 @@
     a.addEventListener('pointerenter', function () { muovi(a); });
     a.addEventListener('focus', function () { muovi(a); });
   });
-  menu.addEventListener('pointerleave', function () { muovi(attiva); });
+  menu.addEventListener('pointerenter', function () { sopra = true; });
+  menu.addEventListener('pointerleave', function () { sopra = false; muovi(attiva); });
   menu.addEventListener('focusout', function () { muovi(attiva); });
-  window.addEventListener('resize', function () { muovi(attiva); alScorrimento(); });
 
-  if ('IntersectionObserver' in window) {
-    var bersagli = document.querySelectorAll('#progetti, #competenze, #contatti');
-    var osservaSezioni = new IntersectionObserver(function (elenco) {
-      elenco.forEach(function (voce) {
-        if (!voce.isIntersecting) return;
-        var collegamento = menu.querySelector('a[href="#' + voce.target.id + '"]');
-        if (!collegamento) return;
-        attiva = collegamento;
-        voci.forEach(function (v) { v.setAttribute('aria-current', v === collegamento ? 'true' : 'false'); });
-        muovi(collegamento);
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    bersagli.forEach(function (s) { osservaSezioni.observe(s); });
+  /* Quale sezione è in vista: in fondo alla pagina vale sempre Contatti,
+     anche se il piede di pagina è troppo basso per arrivare a metà schermo */
+  var sezioniMenu = ['progetti', 'competenze', 'contatti'].map(function (id) {
+    return document.getElementById(id);
+  });
+
+  function sezioneInVista() {
+    var infondo = window.scrollY + window.innerHeight >= radice.scrollHeight - 6;
+    if (infondo) return 'contatti';
+    var linea = window.innerHeight * 0.45;
+    var trovata = null;
+    sezioniMenu.forEach(function (s) {
+      if (s && s.getBoundingClientRect().top <= linea) trovata = s.id;
+    });
+    return trovata;
   }
 
+  function aggiornaMenu() {
+    var id = sezioneInVista();
+    var a = id ? menu.querySelector('a[href="#' + id + '"]') : null;
+    if (a === attiva) return;
+    attiva = a;
+    voci.forEach(function (v) { v.setAttribute('aria-current', v === a ? 'true' : 'false'); });
+    if (!sopra) muovi(a);
+  }
+
+  /* 3. Barra di avanzamento in alto */
+  var barra = document.querySelector('.avanzamento');
+  var eroe = document.querySelector('.eroe');
+
+  function alScorrimento() {
+    var massimo = radice.scrollHeight - window.innerHeight;
+    var quota = massimo > 0 ? window.scrollY / massimo : 0;
+    barra.style.setProperty('--p', Math.min(1, Math.max(0, quota)).toFixed(4));
+    aggiornaMenu();
+  }
   window.addEventListener('scroll', alScorrimento, { passive: true });
+  window.addEventListener('resize', function () { muovi(attiva); alScorrimento(); });
   alScorrimento();
 
   /* 4. Bagliore rosa che segue il cursore */
