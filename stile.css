@@ -1,6 +1,6 @@
 /* ==========================================================
    Portafoglio digitale di Tania Giacoia
-   Colori dalla bozza Figma: bianco, nero e granata
+   Colori dalla bozza Figma: bianco, nero e rosa
    ========================================================== */
 
 :root {
@@ -8,7 +8,7 @@
   --carta: #FFFBFB;
   --testo: #0A0A0A;
   --tenue: #4A4A4A;
-  --granata: #62000A;
+  --scuro-rosa: #2A0612;
   --notte: #080808;
   --rosa: #FF5C8A;
   --rosso: #E8244B;
@@ -130,6 +130,7 @@ ul { padding: 0; list-style: none; }
   color: #000;
   text-decoration: none;
   font-size: 1.1rem;
+  white-space: nowrap;
   transition: color 0.3s;
 }
 .menu a.sotto { color: #fff; }
@@ -262,7 +263,7 @@ html.pronto .lettera {
   right: -5%;
   width: clamp(240px, 32vw, 440px);
   aspect-ratio: 1;
-  background: rgba(98, 0, 10, 0.18);
+  background: rgba(255, 143, 176, 0.3);
   animation: deriva 17s ease-in-out infinite reverse;
 }
 @keyframes deriva {
@@ -309,27 +310,40 @@ html.js .ingresso {
 }
 html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px); }
 
+/* Schede rosa con testo scuro */
 .scheda {
   position: relative;
+  isolation: isolate;
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
   padding: 1.7rem 1.7rem 2rem;
   border-radius: 30px;
-  background: var(--granata);
+  background: linear-gradient(160deg, #FFD0DF 0%, #FFA9C4 100%);
   box-shadow: var(--ombra);
-  color: #FFFBFB;
+  color: var(--scuro-rosa);
   transition: transform 0.25s ease-out, box-shadow 0.4s;
   will-change: transform;
 }
-.scheda:hover { box-shadow: 0 28px 50px -20px rgba(98, 0, 10, 0.75); }
+/* Riflesso morbido in alto a sinistra */
+.scheda::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 30px;
+  background: radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.55), transparent 55%);
+  pointer-events: none;
+}
+.scheda:hover { box-shadow: 0 28px 50px -20px rgba(232, 36, 75, 0.55); }
 
 .copertina {
+  position: relative;
   aspect-ratio: 1321 / 706;
   overflow: hidden;
   border-radius: 10px;
-  background: #3B0006;
+  background: #FFE3EC;
   margin-bottom: 0.9rem;
 }
 .copertina img {
@@ -342,6 +356,35 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px
 }
 .scheda:hover .copertina img { transform: scale(1.05); }
 
+/* Etichetta "In sviluppo" con il puntino che pulsa */
+.stato {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  color: var(--scuro-rosa);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.stato::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rosso);
+  animation: pulsa 1.6s ease-in-out infinite;
+}
+@keyframes pulsa {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 36, 75, 0.6); }
+  50% { box-shadow: 0 0 0 7px rgba(232, 36, 75, 0); }
+}
+
 .scheda h3 { font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
 .scheda p {
   max-width: 40ch;
@@ -353,12 +396,12 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px
 .etichette { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
 .etichette li {
   padding: 0.28rem 0.9rem;
-  border: 1px solid rgba(255, 251, 251, 0.4);
+  border: 1px solid rgba(42, 6, 18, 0.35);
   border-radius: 999px;
   font-size: 0.9rem;
   transition: background 0.25s, border-color 0.25s;
 }
-.etichette li:hover { background: rgba(255, 251, 251, 0.14); border-color: #FFFBFB; }
+.etichette li:hover { background: rgba(42, 6, 18, 0.08); border-color: var(--scuro-rosa); }
 
 /* Scheda cliccabile: tutto il riquadro porta al sito */
 .scheda-link { color: inherit; text-decoration: none; }
@@ -370,7 +413,7 @@ html.js .griglia-progetti.visibile .ingresso { clip-path: inset(-60px round 30px
   cursor: pointer;
 }
 .scheda-link:focus-visible { outline: none; }
-.scheda-link:focus-visible::after { outline: 3px solid #FFFBFB; outline-offset: -8px; }
+.scheda-link:focus-visible::after { outline: 3px solid var(--scuro-rosa); outline-offset: -8px; }
 
 .visita {
   display: inline-flex;
@@ -543,19 +586,24 @@ html.js .scrivimi.visibile > * { opacity: 1; transform: none; }
   .griglia-progetti { grid-template-columns: 1fr; }
   .ingresso:nth-child(2) { margin-top: 0; }
   .competenze { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .testata { grid-template-columns: auto 1fr; }
-  .menu { justify-self: end; }
+  .testata { grid-template-columns: auto 1fr; gap: 0.7rem; }
+  .menu { justify-self: end; max-width: 100%; }
+  .menu a { padding: 0.65rem 1rem; font-size: 1rem; }
 }
 
+/* Su telefono la testata mostra solo l'icona e il menu entra tutto */
 @media (max-width: 560px) {
-  .logo { padding: 0.4rem 0.9rem 0.4rem 0.7rem; }
-  .logo img { height: 28px; }
-  .menu a { padding: 0.6rem 0.75rem; font-size: 0.92rem; }
+  .logo { padding: 0.4rem 0.55rem; }
+  .logo img { height: 32px; }
+  .menu a { padding: 0.6rem 0.8rem; font-size: 0.9rem; }
 }
 
 @media (max-width: 440px) {
   .competenze { grid-template-columns: 1fr; }
-  .logo img { height: 24px; }
+}
+
+@media (max-width: 380px) {
+  .menu a { padding: 0.55rem 0.6rem; font-size: 0.85rem; }
 }
 
 /* ---------- Movimento ridotto ---------- */

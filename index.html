@@ -19,7 +19,10 @@
 
   <header class="testata">
     <a class="logo attesa" href="#inizio" aria-label="Tania, torna all’inizio" style="--ritardo:0.1s">
-      <img src="logo.svg" alt="" width="951" height="324">
+      <picture>
+        <source media="(max-width: 560px)" srcset="icona.svg">
+        <img src="logo.svg" alt="">
+      </picture>
     </a>
     <nav class="menu attesa" aria-label="Navigazione principale" style="--ritardo:0.2s">
       <span class="indicatore" aria-hidden="true"></span>
@@ -62,7 +65,8 @@
           <div class="ingresso" style="--n:1">
             <article class="scheda" data-inclina>
               <div class="copertina">
-                <img src="switch-scrivania.svg" alt="Illustrazione dello switch da scrivania con display, pulsanti e manopola" loading="lazy">
+                <img src="switch-scrivania.svg" alt="Immagine dello switch da scrivania con display, pulsanti e manopola" loading="lazy">
+                <span class="stato">In sviluppo</span>
               </div>
               <h3>Switch da scrivania</h3>
               <p>Pulsantiera con manopola e display per cambiare ingresso alla TV senza alzarsi.</p>
